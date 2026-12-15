@@ -1,0 +1,1482 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142c30">
+<title>Before the Whistle | Marjon Sports Hall</title>
+<style>
+:root{color-scheme:light;--ink:#172e31;--body:#3b5353;--muted:#526968;--paper:#f5f3e9;--white:#fffdf5;--line:#d9ded1;--navy:#142c30;--accent:#ffb477;--teal:#28665d;--soft:#e6eee5;--mono:ui-monospace,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+h1,h2,h3,p{margin:0}
+button,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+a{color:#215f55;text-underline-offset:3px}
+button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible,canvas:focus-visible{outline:3px solid #a43f20;outline-offset:3px}
+.mono{font:700 .72rem/1.4 var(--mono);letter-spacing:.105em;text-transform:uppercase}
+.shell{max-width:1512px;margin:auto;padding-inline:clamp(16px,3.1vw,48px)}
+.top{background:var(--navy);color:#fff9eb}
+.top .shell{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:11px;font-size:clamp(.9rem,2.4vw,1.19rem);font-weight:850;letter-spacing:-.035em;line-height:1.05}
+.brand-mark{display:grid;place-items:center;width:34px;height:32px;background:var(--accent);color:var(--navy);border-radius:7px;flex:none}
+.whistle{position:relative;width:19px;height:10px;background:currentColor;clip-path:polygon(0 30%,16% 30%,16% 0,100% 0,100% 40%,74% 40%,74% 79%,58% 100%,16% 100%,16% 80%,0 80%)}
+.whistle::after{content:"";position:absolute;left:4px;top:3px;width:5px;height:4px;background:var(--accent)}
+.help{min-height:42px;padding:6px 12px;background:transparent;border:1px solid #637c79;color:inherit;border-radius:7px;font-size:.84rem;font-weight:720;white-space:nowrap}
+.help:hover{background:#29474a}
+.intro{padding:clamp(23px,3.3vw,46px) 0 clamp(17px,2.5vw,28px);display:flex;align-items:end;justify-content:space-between;gap:10px 24px;flex-wrap:wrap}
+.intro .mono{color:var(--teal);display:flex;align-items:center;gap:9px}
+.intro .mono::before{content:"";width:9px;height:9px;background:#ce6c39;box-shadow:3px 3px #eac7a4}
+h1{font-size:clamp(2.35rem,5.1vw,4.5rem);font-weight:880;letter-spacing:-.079em;line-height:.99;margin-top:9px}
+.intro p{max-width:32ch;color:var(--body);font-size:clamp(.93rem,1.27vw,1.09rem);padding-bottom:1px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,330px);gap:clamp(13px,1.65vw,24px);align-items:start}
+.map-card,.board{border:1px solid #cdd7ca;border-radius:15px;overflow:hidden;background:var(--white)}
+.map-head,.map-foot{min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px}
+.map-head{background:#e8eee5;border-bottom:1px solid #bccfc3}
+.map-head h2{font-size:.87rem;line-height:1.2;letter-spacing:-.01em}
+.map-head .mono{display:block;color:#526b64;font-size:.61rem;margin-bottom:3px}
+.map-tools{display:flex;gap:5px;align-items:center}
+.map-tools button,.guide-button{border:1px solid #b6c9bc;background:#f9fcf4;border-radius:6px;min-width:43px;min-height:42px;font-weight:750;padding:0 9px}
+.map-tools button:hover,.guide-button:hover{background:#d7e8dc}
+.map-tools .zoom-btn{font:800 1.26rem/1 var(--mono)}
+.map-tools .reset-view{font-size:.76rem}
+.stage{position:relative;height:clamp(420px,calc(100dvh - 408px),720px);background-color:#bfd7d7;background-image:radial-gradient(#8fb3b577 1px,transparent 1px),linear-gradient(#d9e8e268,#a1c4c233);background-size:12px 12px,100% 100%;overflow:hidden}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 44px #638c871f}
+#hall{width:100%;height:100%;display:block;touch-action:pan-y;image-rendering:pixelated;cursor:crosshair}
+#hall:focus-visible{outline-offset:-4px}
+#hall.is-over{cursor:pointer}
+#hall.is-zoomed{touch-action:none}
+#hall.is-dragging{cursor:grabbing}
+.map-tag{position:absolute;top:14px;left:14px;pointer-events:none;color:#253e3d;background:#f5fbebdb;padding:5px 7px;border:1px solid #9cb7ad;border-radius:4px;font-size:.61rem}
+.map-tag::before{content:"";display:inline-block;width:7px;height:7px;background:#328563;margin-right:6px}
+.map-tag.change::before{background:#ae4425}
+.map-tip{position:absolute;bottom:11px;left:50%;translate:-50%;pointer-events:none;background:#172e31;color:white;border:1px solid #ffffff55;border-radius:7px;padding:4px 10px;font-size:.8rem;font-weight:720;max-width:90%;width:max-content}
+.zone-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#f7faf2;border-bottom:1px solid #bccfc3}
+.zone-bar button{min-height:42px;border:0;background:transparent;padding:5px;color:var(--body);font-size:.78rem;font-weight:750}
+.zone-bar button+button{border-left:1px solid #d9e3d9}
+.zone-bar button:hover,.zone-bar button[aria-pressed="true"]{background:#d6e8dd;color:#183e36}
+.zone-bar button:focus-visible{outline-offset:-3px}
+.zone-bar small{font-size:.66rem;color:#2f6155;margin-left:4px}
+@media(max-width:420px){.zone-bar small{margin-left:1px;font-size:.62rem}}
+.map-foot{border-top:1px solid #d1ded3;font-size:.79rem;color:var(--body)}
+.map-foot p{display:flex;align-items:center;gap:8px}
+.player-dot{flex:none;width:10px;height:10px;background:#268273;border:2px solid #1a423c;rotate:45deg}
+.guide-button{font-size:.77rem;white-space:nowrap;min-height:38px}
+.board{padding:20px;display:grid;gap:15px}
+.board .mono{color:var(--teal)}
+.board h2{font-size:1.41rem;line-height:1.12;letter-spacing:-.045em;margin-top:4px}
+.board p{font-size:.88rem;color:var(--body)}
+.briefing{display:grid;gap:9px}
+.shift{display:grid;grid-template-columns:33px 1fr;gap:10px;background:#eef1e6;border:1px solid #dde5d9;border-radius:9px;padding:10px 11px;align-items:center}
+.shift strong{display:block;font-size:.82rem}
+.shift p{font-size:.79rem}
+.shift-icon{display:grid;place-items:center;background:#dce9dd;border:1px solid #cadbcf;border-radius:7px;color:#286159;font-size:1.04rem;width:31px;height:31px}
+.progress-area{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:7px}
+.progress-text{display:flex;justify-content:space-between;align-items:center;gap:9px;font-weight:800;font-size:.86rem}
+.count{font:800 .75rem/1 var(--mono);background:#e1eadf;padding:5px 7px;border-radius:5px;color:#275a51;white-space:nowrap}
+.segments{display:flex;gap:5px}
+.segment{flex:1;height:7px;border-radius:3px;background:#e4e7dc}
+.segment.filled{background:#2c7563}
+.segment.event{background:#edc4a8}
+.segment.event.filled{background:#2c7563}
+.board .change-card{background:#f9e8d8;border:1px solid #eac8ac;border-left:4px solid #b86136;border-radius:7px;padding:10px;display:grid;gap:5px}
+.change-card strong{font-size:.85rem}
+.change-card p{font-size:.8rem}
+.board-actions{display:grid;gap:8px}
+.cta,.secondary,.plain{border-radius:8px;min-height:44px;padding:8px 12px;font-size:.88rem;font-weight:790}
+.cta{background:var(--ink);border:1px solid var(--ink);color:#fffdf1}
+.cta:hover{background:#2b514e}
+.cta.warm{background:var(--accent);border-color:#732f0e;color:#382315}
+.cta.warm:hover{background:#ffd0a3}
+.secondary{background:#f7f9f0;border:1px solid #b9cabb}
+.secondary:hover{background:#e4efe2}
+.plain{background:transparent;border:0;color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.lower{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:7px;border-top:1px solid var(--line)}
+.lower button{min-height:39px;padding:4px;font-size:.76rem}
+.footnote{color:var(--muted);font-size:.77rem;padding-block:13px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+dialog{padding:0;background:var(--white);border:1px solid #b7cabb;border-radius:15px;color:var(--ink);width:min(100% - 24px,640px);max-height:calc(100dvh - 24px);box-shadow:0 18px 85px #0d272e70}
+dialog::backdrop{background:#122e33a0;backdrop-filter:blur(2px)}
+dialog[open]{display:flex;flex-direction:column}
+.dialog-header{flex:none;padding:17px 20px;background:#e9f0e6;border-bottom:1px solid #cfdbce;display:flex;align-items:start;justify-content:space-between;gap:10px}
+.dialog-header .mono{color:var(--teal);margin-bottom:4px}
+.dialog-header h2{font-size:clamp(1.42rem,4vw,1.95rem);line-height:1.05;letter-spacing:-.048em}
+.close{flex:none;border:1px solid #bfd0c4;border-radius:6px;background:#fcfff5;font:700 1.35rem/1 var(--mono);width:44px;height:44px}
+.dialog-content{overflow:auto;overscroll-behavior:contain;padding:17px 20px 20px;font-size:.94rem}
+.dialog-content> *+*{margin-top:13px}
+.dialog-content h3{font-size:1.04rem;line-height:1.3}
+.dialog-content ul,.dialog-content ol{padding-left:1.25em}
+.dialog-content li+li{margin-top:6px}
+.evidence{background:#f1f0e4;border-left:4px solid #be744c;padding:10px 12px;border-radius:5px;color:#394e4b}
+dialog form,.form-grid{display:grid;gap:12px}
+fieldset{padding:0;border:0;margin:0;min-width:0}
+legend,.field-label{font-weight:800;margin-bottom:5px}
+.option{display:flex;align-items:flex-start;gap:9px;padding:8px 10px;margin-top:5px;border:1px solid #d6e3d7;border-radius:7px;min-height:42px;background:#fbfcf3;cursor:pointer}
+.option:has(input:checked){border-color:#377969;background:#e5f0e5}
+.option input{accent-color:#277060;width:17px;height:17px;flex:none;margin:2px 0 0}
+.form-grid{grid-template-columns:1fr 1fr;gap:9px}
+.form-grid label>span{display:block;margin-bottom:4px}
+select,textarea{width:100%;border:1px solid #b3c7b9;border-radius:7px;background:#fffef7;padding:8px}
+select{min-height:44px}
+select,textarea{font-size:1rem}
+textarea{min-height:80px;resize:vertical}
+.feedback{padding:10px 11px;background:#fae9db;border:1px solid #e5c1a4;border-radius:8px;font-size:.89rem}
+.good{background:#e8f3e6;border:1px solid #c0dac4;border-radius:8px;padding:10px 12px}
+.good p+p{margin-top:6px}
+.dialog-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.dialog-actions .cta,.dialog-actions .secondary{flex:1}
+.deck{display:grid;gap:6px}
+.deck button{padding:8px 10px;min-height:45px;text-align:left;border:1px solid #c8d8ca;border-radius:7px;background:#f7f9f0;display:flex;justify-content:space-between;align-items:center;gap:9px}
+.deck button:hover{background:#e8efe4}
+.deck button small{text-align:right;color:#3d665a}
+.record{border:1px solid #d3dfd2;border-radius:9px;padding:8px 11px;background:#fafbf1}
+.record summary{cursor:pointer;font-weight:790;min-height:30px}
+.record p{padding:4px 0}
+.record small{font-weight:550;color:var(--teal)}
+.record dt{font-weight:750;margin-top:5px}
+.record dd{margin:0}
+.status-box{border:1px solid #d2c0a6;border-radius:8px;background:#f8ecda;padding:10px 12px}
+.status-box.good{background:#e8f3e6;border-color:#c0dac4}
+.status-box p{margin-top:4px}
+@media(max-width:1090px){.layout{grid-template-columns:minmax(0,1fr) minmax(260px,298px)}.board{padding:16px}}
+@media(max-width:930px){.layout{grid-template-columns:1fr}.stage{height:clamp(298px,70vw,565px)}.board{grid-template-columns:1fr 1fr;align-items:start}.board .briefing,.lower,.board .change-card{grid-column:1/-1}.intro p{max-width:45ch}}
+@media(max-width:500px){.shell{padding-inline:11px}.top .shell{min-height:54px;padding-inline:12px}.intro{padding-top:21px}.intro p{max-width:35ch}.map-head,.map-foot{padding-inline:9px}.guide-button{min-height:43px}.map-tag{top:9px;left:9px}.stage{height:clamp(287px,83vw,420px)}.board{grid-template-columns:1fr;padding:15px}.map-foot p{font-size:.72rem}.dialog-header,.dialog-content{padding-inline:13px}}
+@media(max-width:365px){.form-grid{grid-template-columns:1fr}.map-tools{gap:3px}.map-tools button{min-width:40px;padding-inline:6px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="shell">
+  <div class="brand"><span class="brand-mark" aria-hidden="true"><span class="whistle"></span></span><span>Before the Whistle</span></div>
+  <button class="help" id="help">How to play</button>
+</div></header>
+<main class="shell">
+  <div class="intro">
+    <div><div class="mono">Pre-session check</div><h1>Marjon sports hall</h1></div>
+    <p>You’re coaching in the middle third. Walk the courts and shared routes before your group starts.</p>
+  </div>
+  <div class="layout">
+    <section class="map-card" aria-labelledby="map-title">
+      <div class="map-head">
+        <div><span class="mono">Interactive map</span><h2 id="map-title">Courts &amp; shared routes</h2></div>
+        <div class="map-tools" role="group" aria-label="Map view">
+          <button class="zoom-btn" id="zoom-out" aria-label="Zoom out">−</button>
+          <button class="zoom-btn" id="zoom-in" aria-label="Zoom in">+</button>
+          <button class="reset-view" id="reset-view">Fit hall</button>
+        </div>
+      </div>
+      <div class="zone-bar" role="group" aria-label="Zoom to a hall third">
+        <button type="button" data-zone="0" aria-pressed="false">Third 1</button>
+        <button type="button" data-zone="1" aria-pressed="false">Third 2 <small>· Session</small></button>
+        <button type="button" data-zone="2" aria-pressed="false">Third 3</button>
+      </div>
+      <div class="stage" id="stage">
+        <canvas id="hall" tabindex="0" role="region" aria-label="Marjon sports hall map with three court sections" aria-describedby="map-instructions">Use the Inspection guide to explore each point in the hall.</canvas>
+        <span class="map-tag mono" id="map-tag" aria-hidden="true">Session set-up</span>
+        <span class="map-tip" id="map-tip" aria-hidden="true" hidden></span>
+      </div>
+      <div class="map-foot">
+        <p><span class="player-dot" aria-hidden="true"></span>Tap to walk or inspect</p>
+        <button class="guide-button" id="open-guide">Inspection guide</button>
+      </div>
+      <p id="map-instructions" class="sr">Use the Third buttons to zoom in on each section. Click or tap people and objects to inspect. Arrow keys or W A S D move the coach. Press Enter to inspect a nearby item, or choose any item from the Inspection guide.</p>
+    </section>
+    <aside class="board" aria-labelledby="brief-title">
+      <div class="briefing"><div><p class="mono">Coach’s briefing</p><h2 id="brief-title">Indoor football</h2></div><p>You and your assistant are leading a running warm-up and small-sided games for 16 players aged 12–14. You’ve booked the middle third.</p></div>
+      <div class="shift">
+        <span class="shift-icon" aria-hidden="true">◷</span>
+        <div><strong id="shift-title">Before the warm-up</strong><p id="shift-caption">Players are gathering by the benches.</p></div>
+      </div>
+      <div class="progress-area">
+        <div class="progress-text"><span>Hall checks</span><span class="count" id="count">0 / 7</span></div>
+        <div class="segments" id="segments" aria-hidden="true"></div>
+        <p id="phase-line">Check the middle court, the benches and the shared routes. Speak to anyone who needs your attention.</p>
+      </div>
+      <div class="change-card" id="change-card" hidden><strong>Change of plan</strong><p>Another group is waiting at the Third 3 curtain gap. They need to cross your warm-up area to reach the equipment store.</p><button class="secondary" id="locate-change">Find the crossing</button></div>
+      <div class="board-actions">
+        <button class="cta" id="review">Review readiness <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="lower"><button class="plain" id="open-reference">Risk rating guide</button><button class="plain" id="restart">Restart</button></div>
+    </aside>
+  </div>
+  <p class="footnote"><span>A fictional practice scenario set in a stylised Marjon sports hall. Use the venue’s procedures for real sessions.</span> <a href="https://www.marjon.ac.uk/about-marjon/marjon-sport/facilities/" target="_blank" rel="noopener">Marjon venue photos</a></p>
+</main>
+<div class="sr" id="announcer" role="status"></div>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div class="dialog-header">
+    <div><p class="mono" id="dialog-kicker"></p><h2 id="dialog-title" tabindex="-1"></h2></div>
+    <button type="button" class="close" id="close-dialog" aria-label="Close window">×</button>
+  </div>
+  <div class="dialog-content" id="dialog-content"></div>
+</dialog>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const scenarios = [
+  {
+    id:'floor', label:'Middle court', title:'Water on the court', point:[11.65,5.52,0], hit:[25,13,0], clue:'Look for a reflection on the middle court where players will change direction.',
+    evidence:'There is a shallow pool on the warm-up route. The previous coach tells you it came from a spilled bottle. Players will turn sharply here.',
+    people:[
+      'Players could slip when turning and land hard.',
+      'The water mainly matters to the person who spilled it.',
+      'The only likely effect is that a football gets wet.'
+    ],
+    who:0, range:[[2,3],[2,3]],
+    rating:'Running and cutting make contact with this patch likely. A hard landing could cause a sprain or fracture.',
+    actions:[
+      ['Put out one cone and carry on.','A cone marks the patch while players are still exposed to it.'],
+      ['Isolate the patch, dry it and check the surface before reopening it.',''],
+      ['Ask players to slow down around the edge of the patch.','A verbal instruction leaves the wet surface in the activity area.']
+    ],
+    best:1, owner:'Coach and assistant', check:'Check that the floor is dry and has grip before restarting. Recheck if water reappears.',
+    residual:'Exposure to the wet patch is removed once the surface is dry. If it stays wet, keep it isolated and change where the group works.',
+    principle:'Remove the source of harm before relying on warnings.'
+  },
+  {
+    id:'goal', label:'Far goal', title:'Portable goal', point:[12.15,1.32,1.10], hit:[29,23,0], clue:'Check the white goal and its rear bar at the back of Third 2.',
+    evidence:'The portable goal has no restraint or weighted rear bar in place. The planned games would bring players close to the frame.',
+    people:[
+      'The goalkeeper is the only person who could be struck.',
+      'Any player near the frame could be struck or trapped if it overturns.',
+      'The main concern is a change to the bounce of the ball.'
+    ],
+    who:1, range:[[1,2,3],[3]],
+    rating:'Contact is possible in games. An overturning frame could cause a major injury, even if a collision seems unlikely.',
+    actions:[
+      ['Keep the goal out of use until venue staff secure and check it according to the manufacturer’s instructions.',''],
+      ['Use it for unopposed shooting, with nobody in goal.','Players retrieving the ball could still contact the frame.'],
+      ['Ask the players to avoid touching the frame.','A briefing cannot stop the goal overturning after an accidental collision.']
+    ],
+    best:0, owner:'Coach keeps players away. Venue staff secure and check the goal.', check:'Confirm with venue staff before using the goal. If it cannot be secured, switch to an activity away from it.',
+    residual:'Using a secured, checked goal reduces the chance of overturning. The potential consequence of a failure remains serious.',
+    principle:'A low likelihood can still warrant action when the potential harm is serious.'
+  },
+  {
+    id:'bag', label:'Bench and kit', title:'Bench and kit in the run-off', point:[13.65,9.88,.28], hit:[35,19,1], clue:'Look for the low timber bench and kit just beyond the white line in the middle third.',
+    evidence:'A low timber bench has been pulled into the run-off beside the middle court, with a kit bag next to it. Players would need this space to slow down or chase a loose ball.',
+    people:[
+      'It affects whoever owns the bag because their kit might get damaged.',
+      'Only players inside the marked court are exposed.',
+      'Players chasing a ball could trip over the bag or hit the bench in the run-off.'
+    ],
+    who:2, range:[[2,3],[2,3]],
+    rating:'Players can easily cross a court marking at speed. Tripping here could result in more than a minor bump.',
+    actions:[
+      ['Mark the bench and bag with a cone.','That leaves an obstacle where players need a clear run-off.'],
+      ['Move the bag away and leave the bench where it is.','The bench still occupies the stopping space.'],
+      ['Return the bench to its waiting area and store the bag. Check the run-off and shared walkway are both clear.','']
+    ],
+    best:2, owner:'Assistant coach', check:'Walk the perimeter again once the rest of the players arrive with their kit.',
+    residual:'The bench and kit are out of the run-off. Keep the shared walkway clear as more kit arrives.',
+    principle:'Assess where people actually move during the task.'
+  },
+  {
+    id:'alex', label:'Player by the bench', title:'Alex feels dizzy', point:[10.25,10.55,.63], hit:[17,22,1], clue:'Speak to the player in the coral bib beside the timber bench near Third 2.',
+    evidence:'Alex says, “I felt dizzy when I got here, and I still feel light-headed.” The rest of the group is ready to begin the running warm-up.',
+    people:[
+      'Alex could become more unwell or fall if they take part.',
+      'The other players are the only people at risk because Alex may slow them down.',
+      'There is no risk as the warm-up has yet to begin.'
+    ],
+    who:0, range:[[2,3],[2,3]],
+    rating:'The symptom is current and the cause is unknown. If Alex joins in, they might worsen or fall.',
+    actions:[
+      ['Let Alex join at low intensity and see how they get on.','Light exercise still exposes Alex to a fall or worsening symptoms.'],
+      ['Keep Alex out of the activity, arrange supervision and follow the venue’s first-aid procedure.',''],
+      ['Ask Alex to wait alone in the changing room.','Alex needs someone to stay with them and get help if symptoms change.']
+    ],
+    best:1, owner:'Coach with the designated first aider or duty staff', check:'Confirm who will remain with Alex and follow the first aider’s advice before any return to activity.',
+    residual:'Alex is out of the activity and supported. Their symptoms still need attention through the venue’s first-aid procedure.',
+    principle:'A safety check includes conversations with participants.'
+  },
+  {
+    id:'exit', label:'Fire exit', title:'Blocked fire exit', point:[.40,7.88,1.12], hit:[26,27,0], clue:'Follow the green EXIT sign on the left wall and check the route to it.',
+    evidence:'A stack of mats and a trolley narrow the route to the fire exit. They would slow down the group if everyone needed to leave quickly.',
+    people:[
+      'Only the person who handles the trolley could be harmed.',
+      'Anyone evacuating could be delayed or trip, especially someone who needs a clear, accessible route.',
+      'Players are exposed only if they kick the ball towards the wall.'
+    ],
+    who:1, range:[[1,2],[3]],
+    rating:'An evacuation is unlikely in this session. A blocked route could have serious consequences if it is needed.',
+    actions:[
+      ['Leave the equipment until the end of the session.','The route needs to be available throughout the session.'],
+      ['Tell everyone to use the main entrance if they need to leave.','That assumes the alternative will be available and leaves a designated route obstructed.'],
+      ['Have the equipment relocated, then check the full exit route is clear and usable.','']
+    ],
+    best:2, owner:'Venue staff relocate the trolley. Coach checks the route.', check:'Check the designated route through to the outside and report any problem to venue staff before starting.',
+    residual:'The exit route is available once cleared and checked. Keep it clear as the session progresses.',
+    principle:'Consider events that are unlikely but could have serious consequences.'
+  },
+  {
+    id:'cones', label:'Equipment rack', title:'Stored cones', point:[21.5,.61,.9], hit:[25,25,1], clue:'Find the orange cones on the rack against the back wall of Third 3.',
+    evidence:'Cones are stacked securely on the storage rack, away from the court, run-off and access routes. You do not need them for this session.',
+    people:[
+      'Players are likely to trip over the cones inside the playing area.',
+      'Spectators are exposed because the rack blocks the door.',
+      'No one is currently exposed to loose cones in the activity or access routes.'
+    ],
+    who:2, range:[[1],[1]],
+    rating:'They are securely stored and outside the active space. Use the lowest categories for this negligible scenario risk.',
+    actions:[
+      ['Leave the cones on the rack and keep the nearby access clear.',''],
+      ['Spread them around the court so none is stacked high.','Moving them onto the floor would introduce a trip hazard.'],
+      ['Ask the players to move the rack before play.','The rack is in its designated place. Moving it adds handling and could obstruct a route.']
+    ],
+    best:0, owner:'Coach', check:'Keep an eye on where cones are put if someone uses them later.',
+    residual:'Exposure remains negligible while cones stay secure in storage.',
+    principle:'A proportionate response can be to keep an effective control in place.'
+  },
+  {
+    id:'curtain', label:'Warm-up lane by the curtain', title:'Running lane beside the divider',
+    point:[8.62,6.98,.56], hit:[22,20,4], clue:'Follow the line of orange markers close to the curtain between Thirds 1 and 2.',
+    evidence:'The running lane hugs the divider between Thirds 1 and 2. Players are meant to accelerate, turn at the final cone and stop close to the curtain. Another group is using the space on the other side.',
+    people:[
+      'Players using the lane could go into the curtain or collide with someone moving around its end.',
+      'People in the other third are the only ones exposed.',
+      'The fabric means nobody can be hurt even if they go over the line.'
+    ],
+    who:0, range:[[2,3],[2,3]],
+    rating:'The lane leaves little space to slow down. Speed, turning and movement either side of the divider all matter.',
+    actions:[
+      ['Ask players to keep one hand on the divider as they turn.','Touching the curtain still puts players right at the boundary and could destabilise them.'],
+      ['Move the lane inwards, allow room to stop and agree the boundary and walkway with the neighbouring coach.',''],
+      ['Pull the divider back and keep the same lane.','This changes the separation between groups and leaves the activity on the same route.']
+    ],
+    best:1, owner:'Coach with the assistant and neighbouring coach',
+    check:'Walk the new route at both ends. Watch the first few turns and check the shared passage stays clear.',
+    residual:'The lane is away from the divider and the shared route. Review spacing if the activity speeds up or the neighbouring group changes.',
+    principle:'A partition helps separate activities. Players still need room to slow down within their own playing area.'
+  },
+  {
+    id:'entry', label:'Third 3 curtain gap', title:'A group is crossing the hall', point:[17.05,10.64,.65], hit:[25,25,1], clue:'Check where the near-side walkway passes the curtain between Thirds 2 and 3.',
+    evidence:'Another group is waiting at the end of the divider curtain in Third 3. Their route to the equipment store cuts across your middle-court warm-up. Your group is about to start running.',
+    people:[
+      'Only the visiting group is exposed because they do not know the hall.',
+      'Players and visitors could collide where the route crosses the warm-up.',
+      'There is no overlap because the visitors will be walking.'
+    ],
+    who:1, range:[[2,3],[2,3]],
+    rating:'The routes intersect and both groups are about to move. A collision could injure a player or visitor.',
+    actions:[
+      ['Ask the visitors to cross quickly while play continues.','The two groups still occupy the same space at the same time.'],
+      ['Place a cone by the curtain gap and start the warm-up as planned.','The crossing point is marked, but the paths still meet.'],
+      ['Hold the warm-up, agree a clear route with staff and restart after everyone has passed.','']
+    ],
+    best:2, owner:'Coach and duty manager', check:'Confirm the route is clear before restarting. If more people need access, review the layout with staff.',
+    residual:'Separating the activities by time removes the overlap for this crossing. Keep checking for further arrivals.',
+    principle:'Review controls whenever people, activities or access arrangements change.'
+  }
+];
+const scaleLabels = {
+  l:['Unlikely','Possible','Likely'],
+  s:['Minor','Moderate','Serious']
+};
+const storageKey='before-the-whistle:marjon-sports-hall:1';
+function readSave(){
+  try {
+    const save=JSON.parse(localStorage.getItem(storageKey)) || {};
+    const checks=Object.fromEntries(scenarios.flatMap(item=>{
+      const r=save.checks?.[item.id];
+      return r?.a===item.best && [1,2,3].includes(r.l) && [1,2,3].includes(r.s) ? [[item.id,r]] : [];
+    }));
+    return {
+      checks,started:Boolean(save.started) && scenarios.every(item=>checks[item.id]),
+      reflection:typeof save.reflection==='string' ? save.reflection.slice(0,1800) : ''
+    };
+  } catch {return {checks:{},reflection:'',started:false};}
+}
+let progress=readSave();
+const done=id=>Boolean(progress.checks[id]);
+const openingChecks=scenarios.filter(item=>item.id!=='entry');
+const hasChange=()=>openingChecks.every(item=>done(item.id));
+const activeItems=()=>hasChange()?scenarios:openingChecks;
+function saveProgress(){
+  try {localStorage.setItem(storageKey,JSON.stringify(progress));} catch {/* The game remains playable in private or restricted contexts. */}
+}
+
+/* Cutaway hall, drawn on a small raster and scaled with nearest-neighbour sampling. */
+const map=$('hall'), screen=map.getContext('2d',{alpha:true});
+const WORLD={w:630,h:411,x:216,y:110,step:15.4,rise:7.7,z:20,length:24,depth:12};
+const DIVIDERS=[8,16];
+const CURTAIN_END=10.33;
+const WALKWAY=10.72;
+const LANE={startX:8.63,clearedX:9.68,markers:[3.38,4.60,5.82,7.04]};
+const START={x:11.2,y:9.1,face:1,step:0};
+const sections=[4,12,20];
+const building=document.createElement('canvas');
+building.width=WORLD.w;
+building.height=WORLD.h;
+let pen=building.getContext('2d');
+const project=(x,y,z=0)=>[WORLD.x+(x-y)*WORLD.step,WORLD.y+(x+y)*WORLD.rise-z*WORLD.z];
+function shape(coords,fill,stroke,width=1){
+  pen.beginPath();
+  coords.forEach(([x,y],i)=>i?pen.lineTo(Math.round(x),Math.round(y)):pen.moveTo(Math.round(x),Math.round(y)));
+  pen.closePath();
+  if(fill){pen.fillStyle=fill;pen.fill();}
+  if(stroke){pen.strokeStyle=stroke;pen.lineWidth=width;pen.stroke();}
+}
+function face(coords,fill,stroke,width){shape(coords.map(p=>project(...p)),fill,stroke,width);}
+function pix(x,y,w,h,col){
+  pen.fillStyle=col;
+  pen.fillRect(Math.round(x),Math.round(y),w,h);
+}
+function path(points,col,width=1){
+  pen.beginPath();
+  points.forEach((p,i)=>{
+    const [x,y]=project(...p).map(Math.round);
+    i?pen.lineTo(x+.5,y+.5):pen.moveTo(x+.5,y+.5);
+  });
+  pen.strokeStyle=col;
+  pen.lineWidth=width;
+  pen.stroke();
+}
+function floor(x,y,w,d,col,z=0){
+  face([[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z]],col);
+}
+function box(x,y,w,d,h,colors,z=0,edge){
+  face([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]],colors[2],edge);
+  face([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]],colors[1],edge);
+  face([[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]],colors[0],edge);
+}
+const pal={
+  cream:['#fff0cf','#c9b78f','#a8977b'], beam:['#63829a','#3d6076','#304d62'],
+  dark:['#618790','#355661','#253f4c'], green:['#6dab8a','#347263','#245a53'],
+  brick:['#de9c7a','#b57261','#915e57'], step:['#b7c9bc','#728f87','#567674'],
+  wood:['#f2ce87','#bf8b4c','#a66f3f'], red:['#ed9c75','#b85e53','#9e4a4d'],
+  blue:['#80bfc9','#3e829d','#326984'], mat:['#71b7b3','#438987','#346b74'],
+  amber:['#ffd67e','#d59453','#af7144'], metal:['#eef2d8','#8aa5a0','#6f8989'],
+  charcoal:['#628082','#354f53','#293e42'], lilac:['#a99ab8','#766b91','#635674']
+};
+const rand=(i,j=0)=>{
+  const n=Math.sin(i*127.1+j*311.7+.29)*43758.5453123;
+  return n-Math.floor(n);
+};
+const ink='#284950';
+const pixelFont={
+  A:[2,5,7,5,5], B:[6,5,6,5,6], C:[7,4,4,4,7], D:[6,5,5,5,6], E:[7,4,6,4,7],
+  F:[7,4,6,4,4], G:[7,4,5,5,7], H:[5,5,7,5,5], I:[7,2,2,2,7], K:[5,5,6,5,5],
+  L:[4,4,4,4,7], M:[5,7,7,5,5], N:[5,7,7,7,5], O:[7,5,5,5,7], P:[7,5,7,4,4],
+  R:[6,5,6,5,5], S:[7,4,7,1,7], T:[7,2,2,2,2], U:[5,5,5,5,7], W:[5,5,7,7,5],
+  X:[5,5,2,5,5], Y:[5,5,2,2,2], J:[1,1,1,5,7], ':':[0,2,0,2,0], '0':[7,5,5,5,7], '1':[2,6,2,2,7],
+  '2':[7,1,7,4,7], '3':[7,1,3,1,7], '4':[5,5,7,1,1], '5':[7,4,7,1,7], ' ':[0,0,0,0,0]
+};
+function lettering(word,x,y,col,size=1){
+  [...word].forEach((char,index)=>{
+    const glyph=pixelFont[char];
+    glyph?.forEach((bits,row)=>{
+      for(let i=0;i<3;i++)if(bits & (4>>i))pix(x+(index*4+i)*size,y+row*size,size,size,col);
+    });
+  });
+}
+function wall(side,start,end,top,bottom,c,offset=0,edge){
+  const at=(a,z)=>side==='back'?[a,offset,z]:[offset,a,z];
+  face([at(start,top),at(end,top),at(end,bottom),at(start,bottom)],c,edge);
+}
+function panelSign(side,start,end,top,bottom,bg,word){
+  wall(side,start,end,top,bottom,bg,.036);
+  const centre=(start+end)/2;
+  const [sx,sy]=project(side==='back'?centre:.04,side==='back'?.04:centre,(top+bottom)/2);
+  lettering(word,sx-(word.length*4-1)/2,sy-2,'#fff7d7');
+}
+function floorLine(x1,y1,x2,y2,c,width){
+  path([[x1,y1,.012],[x2,y2,.012]],c,width);
+}
+function courtRect(x,y,w,d,c,width){
+  path([[x,y,.014],[x+w,y,.014],[x+w,y+d,.014],[x,y+d,.014],[x,y,.014]],c,width);
+}
+function arcPoints(x,y,rx,ry,a=0,b=2*Math.PI){
+  return Array.from({length:41},(_,i)=>{
+    const t=a+(b-a)*i/40;
+    return [x+Math.cos(t)*rx,y+Math.sin(t)*ry,.018];
+  });
+}
+function wallVent(x,w){
+  wall('back',x,x+w,4.08,3.73,'#7c929a',.028);
+  wall('back',x+.065,x+w-.065,4.01,3.79,'#a0afb0',.044);
+  for(let z=3.83;z<4.01;z+=.057)wall('back',x+.07,x+w-.07,z,z-.022,'#687e86',.051);
+}
+function observationWindow(x,w){
+  const bottom=.98, top=1.71;
+  wall('back',x-.07,x+w+.07,top+.07,bottom-.1,'#7b9090',.017);
+  wall('back',x,x+w,top,bottom,'#a8c3c7',.023);
+  for(let i=0;i<3;i++){
+    const a=x+i*w/3, b=x+(i+1)*w/3;
+    wall('back',a+.05,b-.043,top-.065,bottom+.055,i===1?'#c6d2bc':'#d5ded0',.037);
+    wall('back',a+.09,a+.17,top-.08,bottom+.08,'#e9e8cc',.045);
+  }
+}
+function doors(side,start,w,isExit){
+  const left=start+.12,right=start+w-.12;
+  wall(side,start,start+w,2.65,0,'#2e4f54',.023);
+  wall(side,left,right,2.5,.02,isExit?'#4f8675':'#ac8970',.029);
+  const middle=(left+right)/2;
+  wall(side,middle-.03,middle+.04,2.49,.02,'#344f55',.04);
+  for(const a of [left,middle+.05]){
+    wall(side,a+.13,a+.58,2.24,1.57,'#324f59',.038);
+    wall(side,a+.19,a+.53,2.18,1.62,'#9bc2cb',.042);
+    wall(side,a+.21,a+.27,2.14,1.66,'#c7dcd8',.047);
+    wall(side,a+.08,a+.64,1.03,.94,isExit?'#f6d280':'#ccd9ba',.041);
+    wall(side,a+.035,a+.7,.31,.09,'#617c78',.044);
+  }
+  panelSign(side,start-.03,start+w+.03,3.31,2.82,isExit?'#256752':'#3c6874',isExit?'EXIT':'STORE');
+  if(side==='back'){
+    floor(start,0,w,.47,'#627e75');
+    floor(start+.12,.075,w-.24,.26,'#7c9a8c');
+  }else{
+    floor(0,start,.56,w,'#80a591');
+    for(let i=0;i<w;i+=.17)floor(.05,start+i,.43,.035,'#608779',.02);
+  }
+}
+function light(side,start,width){
+  const pos=side==='back'?[start,.12]:[.12,start];
+  box(...pos,side==='back'?width:.22,side==='back'?.22:width,.13,pal.dark,4.28);
+  wall(side,start,start+width,4.3,4.19,'#fff6cb',.353);
+}
+function baseline(){
+  // Exposed edge of the hall slab and a continuous timber floor.
+  const {length,depth}=WORLD;
+  floor(-.37,-.23,length+.76,depth+.79,'#638b8870',-.63);
+  box(0,0,length,depth,.61,pal.brick,-.62);
+  for(const [axis,extent] of [['front',length],['right',depth]]){
+    for(let row=0;row<3;row++){
+      const z=-.53+row*.16;
+      const along=(a,h)=>axis==='front'?[a,depth+.02,h]:[length+.02,a,h];
+      path([along(0,z),along(extent,z)],'#e5a18177');
+      for(let i=row%2*.24;i<extent;i+=.49)path([along(i,z),along(i,z+.13)],'#7d594f80');
+    }
+  }
+  floor(0,0,length,depth,'#e9c28a');
+  const timber=['#e6bb81','#eac086','#e7bc82','#efc58d','#e2b579','#ebc088','#e6bf8c'];
+  for(let j=0;j<depth*4;j++){
+    const y=j/4;
+    for(let n=-1;n<length;n++){
+      const a=n+.88*rand(j,11);
+      const x=Math.max(.025,a),right=Math.min(length-.03,a+.991);
+      if(right<=x)continue;
+      floor(x,y+.018,right-x,.232,timber[Math.floor(rand(j,n)*timber.length)],.014);
+      if(rand(n,j)>.53)floor(x+(right-x)*.4,y+.092,(right-x)*.49,.027,'#bf966b51',.017);
+      if(rand(j,n+70)>.83)floor(x,y+.08,.044,.052,'#9e82696b',.018);
+    }
+  }
+  floor(0,10.38,length,1.60,'#f2d7a56e',.022);
+  floor(.14,.09,length-.28,.11,'#a28b68',.024);
+  path([[0,depth,.02],[length,depth,.02],[length,0,.02]],'#f5e6b9',1.6);
+  path([[0,depth+.015,-.12],[length+.01,depth+.015,-.12],[length+.01,0,-.12]],'#4c8a84',2);
+  for(let x=.26;x<length-.2;x+=.41)floor(x,10.43,.23,.036,'#b3966f',.028);
+
+  // Three transverse courts with fine secondary multisport markings.
+  for(const cx of sections){
+    const primary=cx===12?'#fff7de':'#efe4bf';
+    courtRect(cx-2.65,1.66,5.3,7.72,primary,1.65);
+    courtRect(cx-3.03,2.16,6.06,6.76,'#60958d',1);
+    courtRect(cx-1.51,1.92,3.02,7.2,'#d58c52',.88);
+    floorLine(cx-2.65,5.52,cx+2.65,5.52,primary,1.2);
+    path(arcPoints(cx,5.52,.69,.73),primary,1.15);
+    for(const near of [false,true]){
+      const y=near?9.38:1.66;
+      const arc=arcPoints(cx,y,1.79,1.90,near?Math.PI:0,near?2*Math.PI:Math.PI);
+      face(arc,cx===12?'#729ea34e':'#729ea333');
+      path(arc,primary,1.18);
+      floorLine(cx-1.01,y+(near?-.73:.73),cx+1.01,y+(near?-.73:.73),'#e9ebcf',.9);
+    }
+    const [x,y]=project(cx,11.9,-.25);
+    pix(x-6,y-4,12,9,cx===12?'#1d5c55':'#36565b');
+    lettering(String(sections.indexOf(cx)+1),x-1,y-2,'#fff5d4');
+  }
+  for(const x of DIVIDERS)floor(x-.09,.18,.18,CURTAIN_END-.16,'#4a67654d',.026);
+}
+function wallHoop(x){
+  const rim=[x,1.08,2.48];
+  path([[x-.41,.08,3.47],[x-.41,1.02,2.81],[x+.41,1.02,2.81],[x+.41,.08,3.47]],'#32718d',2);
+  path([[x-.41,.07,2.81],[x-.41,1.02,2.81],[x+.41,1.02,2.81],[x+.41,.07,2.81]],'#3f829e',1.4);
+  wall('back',x-.58,x+.58,3.20,2.59,'#cadcda',1.04,'#416573');
+  wall('back',x-.23,x+.23,2.91,2.60,'#8caaa9',1.06);
+  const ring=arcPoints(rim[0],rim[1]+.24,.27,.27).map(([u,v])=>[u,v,rim[2]]);
+  path(ring,'#bc6647',1.65);
+  for(let i=0;i<ring.length;i+=5){
+    const [u,v]=ring[i];
+    path([[u,v,2.46],[(u+x)/2,(v+1.32)/2,2.16]],'#edf1de');
+  }
+}
+function architecture(){
+  const {length,depth}=WORLD;
+  for(const [side,span] of [['left',depth],['back',length]]){
+    wall(side,0,span,4.62,0,side==='back'?'#d0d0c4':'#dddbce');
+    wall(side,0,span,2.95,0,side==='back'?'#b4c0bd':'#c2cbc3');
+    wall(side,0,span,2.99,2.92,'#7996a0');
+    wall(side,0,span,.14,0,'#ae9068');
+    for(let row=0;row<9;row++){
+      const z=.23+row*.48;
+      const make=(a,h)=>side==='back'?[a,.012,h]:[.012,a,h];
+      path([make(.05,z),make(span,z)],'#8398985e');
+      for(let x=(row%2?0:.49);x<span;x+=.97)path([make(x,z),make(x,z+.47)],'#83989847');
+    }
+  }
+  box(-.14,-.19,length+.36,.32,.15,pal.beam,4.54);
+  box(-.18,.12,.36,depth,.15,pal.beam,4.54);
+  box(-.17,depth-.12,.39,.29,4.63,pal.beam);
+  box(length-.17,-.15,.32,.38,4.63,pal.beam);
+  for(const x of [1.5,7.93,15.93,22.8])box(x,-.02,.15,.21,4.54,pal.beam);
+  for(const y of [2.12,5.62,10.06])box(-.02,y,.21,.15,4.54,pal.beam);
+  for(const x of [2.3,5.6,9.52,13.1,17.45,20.8])wallVent(x,1.47);
+  observationWindow(2.24,1.94);
+  observationWindow(17.62,2.02);
+  doors('back',13.68,2.03,false);
+  doors('left',6.72,2.09,true);
+  for(const x of [2.75,9.5,17.27,20.8])light('back',x,1.55);
+  light('left',3.2,1.37);
+  for(const x of [4.8,11.65,20.16])wallHoop(x);
+  panelSign('back',10.27,12.94,4.48,3.91,'#215d66','MARJON');
+  // The fixture geometry is simplified for the playable cutaway.
+  box(.05,.57,.18,1.32,.76,pal.dark,2.48);
+  const [sx,sy]=project(.265,1.19,2.85);
+  pix(sx-10,sy-6,20,11,'#243c49');
+  lettering('0:00',sx-7,sy-3,'#f0bd71');
+  box(15.43,.14,.35,.12,.3,pal.green,2.51);
+  const [fx,fy]=project(15.60,.29,2.66);
+  pix(fx-3,fy-1,7,3,'#eff4d7');
+  pix(fx-1,fy-3,3,7,'#eff4d7');
+  box(.06,5.13,.19,.17,.49,pal.red,.29);
+  path([[.21,5.19,.8],[.21,5.26,.93],[.21,5.34,.82]],'#354d52');
+}
+function curtainPanel(x,a,b,i){
+  const height=3.78, seam=1.29+(i%2?.06:0);
+  // A light net at the top and folded turquoise fabric below it.
+  face([[x,a,.08],[x,b,.08],[x,b,seam],[x,a,seam]],['#398fa6','#419eb0','#317f98','#459eac'][i%4]);
+  path([[x,a,.08],[x,b,.08]],'#2d687e');
+  path([[x,b,.09],[x,b,seam]],i%2?'#77b6b8':'#2f7990');
+  face([[x,a,seam],[x,b,seam],[x,b,height],[x,a,height]],'#82b6b328');
+  for(const t of [.28,.73]){
+    const y=a+(b-a)*t;
+    path([[x,y,seam],[x,y,height]],'#4d7c8e69',.7);
+  }
+  for(let z=seam+.35;z<height;z+=.47)path([[x,a,z],[x,b,z]],'#6a9eaa50',.55);
+  path([[x,a,seam],[x,b,seam]],'#529fae',1.1);
+  path([[x,a,height],[x,b,height]],'#487481',1.7);
+}
+function curtainObjects(){
+  const result=[];
+  for(const x of DIVIDERS){
+    const pieces=24;
+    for(let i=0;i<pieces;i++){
+      const a=.22+(CURTAIN_END-.22)*i/pieces,b=.22+(CURTAIN_END-.22)*(i+1)/pieces;
+      result.push([x+(a+b)/2,()=>curtainPanel(x,a,b,i)]);
+    }
+    result.push([x+CURTAIN_END,()=>{
+      path([[x,CURTAIN_END,.05],[x,CURTAIN_END,3.80]],'#2e677e',2);
+      path([[x,CURTAIN_END,3.82],[x,11.77,3.82]],'#678b94',1.4);
+      path([[x,11.77,3.82],[x,11.77,3.97]],'#647e86',1.2);
+    }]);
+  }
+  return result;
+}
+function shadow(x,y,w,d,alpha='#334d4c30'){
+  floor(x+.11,y+.17,w,d,alpha,.025);
+}
+function bench(x,y,w){
+  shadow(x,y,w+.12,.4);
+  for(const a of [x+.17,x+w-.28]){
+    box(a,y-.05,.09,.52,.25,pal.blue);
+    box(a-.035,y-.07,.16,.56,.05,pal.dark);
+  }
+  box(x,y,w,.38,.12,pal.wood,.25);
+  path([[x+.05,y+.13,.377],[x+w-.05,y+.13,.377]],'#f1d597');
+  path([[x+.09,y+.29,.377],[x+w-.13,y+.29,.377]],'#c8985f');
+}
+function shelves(x,y,w=2.18){
+  shadow(x-.17,y,w+.24,.8);
+  for(const a of [x,x+w-.09])box(a,y,.09,.61,1.06,pal.dark);
+  for(const z of [.1,.53,1.0])box(x,y,w,.61,.08,pal.dark,z);
+}
+function cone(x,y,z=0,col=pal.amber){
+  box(x-.14,y-.14,.28,.28,.042,col,z);
+  face([[x-.12,y+.11,z+.04],[x+.12,y+.11,z+.04],[x+.034,y+.034,z+.29]],col[1]);
+  face([[x+.12,y+.11,z+.04],[x+.12,y-.11,z+.04],[x+.034,y+.034,z+.29]],col[2]);
+  face([[x-.12,y+.11,z+.04],[x+.034,y+.034,z+.29],[x-.02,y-.03,z+.29]],col[0]);
+  path([[x-.082,y+.083,z+.13],[x+.083,y+.083,z+.13]],'#fff0bb');
+}
+function ball(x,y,z,c='#f4ead4',accent='#4b6371',size=1){
+  const [a,b]=project(x,y,z);
+  pix(a-3*size,b+2*size,7*size,2*size,'#405d5561');
+  shape([[-3,-1],[-1,-4],[2,-4],[4,-1],[3,2],[1,3],[-2,2]].map(([u,v])=>[a+u*size,b+v*size]),c);
+  pix(a-1*size,b-1*size,3*size,2*size,accent);
+  pix(a+2*size,b-3*size,size,size,accent);
+  pix(a-2*size,b-2*size,size,size,'#fff8dc');
+}
+function backpack(x,y,c=pal.red){
+  shadow(x-.2,y-.12,.65,.53);
+  box(x-.27,y-.2,.66,.43,.34,c);
+  box(x-.2,y-.155,.51,.34,.1,c,.31);
+  path([[x-.18,y+.255,.1],[x-.18,y+.255,.27],[x-.18,y+.07,.41]],'#493e51',2);
+  path([[x+.25,y+.255,.1],[x+.25,y+.255,.27],[x+.25,y+.05,.41]],'#493e51',2);
+  path([[x-.06,y+.24,.2],[x+.13,y+.24,.2]],'#fac79b');
+  pix(...project(x+.12,y+.25,.18),2,2,'#e8c68b');
+}
+function equipmentRack(x){
+  shelves(x,.36);
+  for(let i=0;i<5;i++)cone(x+.27+i*.34,.61,1.09,i%2?pal.red:pal.amber);
+  for(let i=0;i<3;i++)ball(x+.30+i*.49,.68,.79,i%2?'#df986d':'#e3d9b0', '#546c72');
+  for(let i=0;i<3;i++)box(x+.18+i*.54,.51,.45,.35,.22,i===1?pal.green:pal.blue,.19);
+}
+function lockers(x,y,w){
+  shadow(x,y,w,.7);
+  box(x,y,w,.63,1.47,pal.blue);
+  for(let n=0;n<w/.42-.1;n++){
+    const a=x+.045+n*.42;
+    face([[a,y+.639,.08],[a+.33,y+.639,.08],[a+.33,y+.639,1.37],[a,y+.639,1.37]],n%2?'#66a2ae':'#70acb9','#3e7487');
+    for(let j=0;j<3;j++)path([[a+.08,y+.65,1.28-j*.075],[a+.27,y+.65,1.28-j*.075]],'#4c8795');
+    path([[a+.26,y+.65,.73],[a+.26,y+.65,.56]],'#e7dfc4');
+  }
+}
+function trolley(x,y){
+  shadow(x,y,1.3,.94);
+  box(x,y,1.27,.94,.09,pal.dark,.17);
+  for(let i=0;i<6;i++)box(x+.053,y+.045,1.15,.85,.13,i%2?pal.mat:pal.blue,.26+i*.125);
+  for(const a of [x+.15,x+1.07]){
+    const [u,v]=project(a,y+.92);
+    pix(u-2,v-3,5,6,'#374a51');
+    pix(u-1,v-1,2,2,'#88a5a2');
+  }
+  path([[x+1.29,y,.25],[x+1.29,y,1.07],[x+1.29,y+.92,1.07],[x+1.29,y+.92,.25]],'#799b9a',2);
+}
+function goal(fixed,cx=12.18,y=1.55,dir=-1){
+  const depth=.82, halfWidth=1.37,h=1.72;
+  const point=(d,w,z)=>[cx+w,y+d*dir,z];
+  const bar=(points,c,width)=>path(points.map(p=>point(...p)),c,width);
+  const panel=(points,c)=>face(points.map(p=>point(...p)),c);
+  shadow(cx-halfWidth,dir<0?y-depth:y,2*halfWidth,depth);
+  panel([[0,-halfWidth,h],[depth,-halfWidth,.08],[depth,halfWidth,.08],[0,halfWidth,h]],'#e4edce34');
+  panel([[0,halfWidth,0],[0,halfWidth,h],[depth,halfWidth,.08]],'#e4edce60');
+  for(let i=0;i<=14;i++){
+    const w=-halfWidth+2*halfWidth*i/14;
+    bar([[0,w,h],[depth,w,.08]],'#658b98a4');
+  }
+  for(let i=1;i<9;i++){
+    const k=i/9,d=depth*k,z=h-(h-.08)*k;
+    bar([[d,-halfWidth,z],[d,halfWidth,z]],'#658b98a4');
+    bar([[d,halfWidth,z],[d,halfWidth,.03]],'#658b98a4');
+  }
+  for(const w of [-halfWidth,halfWidth]){
+    bar([[0,w,0],[depth,w,.035],[0,w,h]],ink,3);
+    bar([[0,w,0],[depth,w,.035],[0,w,h]],'#a9c2bf',1.55);
+  }
+  bar([[depth,-halfWidth,.06],[depth,halfWidth,.06]],'#a6c4c0',2);
+  if(fixed)box(cx-halfWidth+.16,y+(dir<0?-depth:depth-.12),2*halfWidth-.32,.16,.13,pal.green);
+  const frame=[[0,-halfWidth,0],[0,-halfWidth,h],[0,halfWidth,h],[0,halfWidth,0]];
+  bar(frame,'#45616a',3.7);
+  bar(frame,'#fff7de',2.15);
+}
+function wet(){
+  const xShift=5.12;
+  const outline=[[5.72,5.32],[6.01,5.01],[6.59,5.08],[6.78,4.92],[7.08,5.08],[7.16,5.35],[7.39,5.61],[7.04,5.91],[6.65,5.83],[6.4,6.06],[6.0,5.95],[6.05,5.72],[5.8,5.65]];
+  face(outline.map(([x,y])=>[x+xShift,y,.03]),'#74aab7','#5e959c');
+  for(let i=0;i<9;i++){
+    const x=6.08+rand(i,14)*.94,y=5.2+rand(i,31)*.57;
+    floor(x+xShift,y,.09+rand(i,26)*.31,.065,i%2?'#b8d5cf':'#98c5c7',.037);
+  }
+  for(const [x,y] of [[5.58,5.54],[6.08,6.19],[7.5,5.59],[7.46,5.39]])floor(x+xShift,y,.12,.11,'#77b1ba',.034);
+  box(5.65+xShift,4.92,.15,.43,.09,pal.blue,.03);
+  box(5.65+xShift,5.28,.15,.11,.09,pal.metal,.037);
+}
+const clothes={
+  coach:['#3eaa99','#277768','#cce7a3','#1e4652','#ae7659'],
+  coral:['#e68b6f','#b75352','#f4bc89','#4b506f','#bf8362'],
+  plum:['#a28db9','#6c608c','#e0b4c0','#495378','#7d523d'],
+  gold:['#e3b45e','#b47853','#f7d38d','#416273','#d79d77'],
+  medic:['#e5ead5','#88af9e','#f5e1ba','#38566b','#a47252'],
+  blue:['#69aec3','#427b99','#c6dec9','#47516a','#805441']
+};
+function person(x,y,style='coach',facing=1,step=0){
+  let [sx,sy]=project(x,y);sx=Math.round(sx);sy=Math.round(sy);
+  const [shirt,shade,trim,shorts,skin]=clothes[style];
+  const mirror=facing<0;
+  const marker=style==='coach';
+  const pixel=(a,b,w,h,col)=>pix(sx+(mirror?-a-w:a),sy+b,w,h,col);
+  pixel(-7,-2,15,4,'#34575547');
+  const shift=step===1?1:0;
+  pixel(-4,-8-shift,4,7,shorts);
+  pixel(1,-7+shift,4,6,shorts);
+  pixel(-4,-3-shift,3,3,'#dedcc1');
+  pixel(2,-3+shift,3,3,'#dedcc1');
+  pixel(-5,-1-shift,5,2,'#31475a');
+  pixel(1,-1+shift,6,2,'#304654');
+  pixel(-5,-17,10,10,shade);
+  pixel(-4,-17,7,8,shirt);
+  pixel(-7,-15,3,6,shirt);
+  pixel(-7,-11,2,3,skin);
+  pixel(4,-15,3,6,shade);
+  pixel(5,-11,2,3,skin);
+  pixel(-3,-15,5,1,trim);
+  pixel(-3,-9,6,2,shorts);
+  pixel(-3,-21,6,4,skin);
+  pixel(-4,-24,7,3,marker?'#1b4c58':style==='medic'?'#666154':'#58463f');
+  pixel(-4,-22,2,4,marker?'#226575':'#634b41');
+  pixel(2,-22,3,4,skin);
+  pixel(3,-21,1,1,'#343d49');
+  if(marker){
+    pixel(-4,-25,7,2,'#379893');
+    pixel(2,-24,4,2,'#216777');
+    pixel(-2,-13,3,4,'#e1e0a3');
+    pixel(-2,-32,5,3,'#fdf9d3');
+    pixel(-1,-29,3,1,'#fdf9d3');
+  }
+  if(style==='medic'){
+    pixel(-1,-14,4,2,'#4c8776');
+    pixel(0,-15,2,4,'#4c8776');
+  }
+}
+const staticProps=[
+  [13.9,()=>bench(1.35,11.40,2.9)],
+  [21.2,()=>bench(8.8,11.38,2.82)],
+  [32.60,()=>bench(18.0,11.35,3.4)],
+  [16.97,()=>lockers(16.48,.26,1.00)],
+  [21.78,()=>equipmentRack(20.42)],
+  [4.9,()=>{box(.47,4.04,.54,.59,.45,pal.blue);ball(.71,4.19,.58,'#d49267','#834f49');}],
+  [4.2,()=>{box(2.48,1.13,.61,.48,.32,pal.green);box(2.43,1.08,.71,.59,.075,pal.mat,.32);}],
+  [23.7,()=>{ball(20.14,3.85,.16,'#dd9b59','#805b56');ball(20.65,3.36,.13,'#f4e5bc','#467c7d');}],
+  [5.4,()=>person(4.11,1.29,'blue')],
+  [12.50,()=>person(5.84,6.7,'gold',-1)],
+  [30.78,()=>person(21.38,9.4,'plum')],
+  [34.1,()=>person(23.1,11,'blue',-1)],
+  ...curtainObjects()
+];
+baseline();
+architecture();
+const scratch=document.createElement('canvas');
+scratch.width=WORLD.w;
+scratch.height=WORLD.h;
+const scene=scratch.getContext('2d');
+const player={...START,route:[]};
+const camera={w:1,h:1,zoom:1,x:0,y:0,base:1,ratio:1,zone:null};
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+let hover=null,beacon=null,frame=0,lastFrame=0,warmupTime=null;
+const warmupPlayers=[
+  {from:[9.1,10.67],to:[10.22,7.4],style:'plum',face:1},
+  {from:[11.2,10.75],to:[11.94,7.63],style:'gold',face:-1},
+  {from:[12.19,10.78],to:[13.26,6.72],style:'blue',face:-1}
+];
+const pressed=new Set();
+const pointers=new Map();
+let gesture=null;
+const clamp=(x,min,max)=>Math.min(Math.max(x,min),max);
+const speed=4.95;
+const moves={
+  ArrowUp:[-1,-1],w:[-1,-1],ArrowDown:[1,1],s:[1,1],
+  ArrowLeft:[-1,1],a:[-1,1],ArrowRight:[1,-1],d:[1,-1]
+};
+const coordinates=(item)=>project(...item.point);
+function worldObjects(){
+  const controlledLane=done('curtain');
+  const laneX=controlledLane?LANE.clearedX:LANE.startX;
+  const objects=staticProps.concat([
+    [13.7,()=>goal(done('goal'))],
+    ...LANE.markers.map(y=>[laneX+y,()=>cone(laneX,y,.02,pal.amber)]),
+    [player.x+player.y,()=>person(player.x,player.y,'coach',player.face,player.step)]
+  ]);
+  if(!done('floor'))objects.push([17.15,wet]);
+  if(done('bag')){
+    objects.push([26.24,()=>bench(12.7,11.35,2.63)],[16.48,()=>backpack(15.53,.71,pal.red)]);
+  }else {
+    objects.push([22.66,()=>bench(12.37,9.71,2.32)],[24.79,()=>backpack(14.82,9.94)]);
+  }
+  if(done('exit'))objects.push([2.8,()=>trolley(.9,1.45)]);
+  else objects.push([8.82,()=>trolley(.36,7.40)]);
+  if(done('alex')){
+    objects.push([19.30,()=>person(8.73,10.57,'medic')],[20.10,()=>person(9.48,10.62,'coral',-1)]);
+  }else objects.push([20.8,()=>person(10.25,10.55,'coral',-1)]);
+  warmupPlayers.forEach(({from,to,style,face},i)=>{
+    const t=progress.started?(warmupTime===null || motion.matches ? 1 : clamp((warmupTime-i*170)/1150,0,1)):0;
+    const x=from[0]+(to[0]-from[0])*t,y=from[1]+(to[1]-from[1])*t;
+    objects.push([x+y,()=>person(x,y,style,face,t>0&&t<1?Math.floor(t*12)%2:0)]);
+  });
+  if(hasChange()){
+    if(done('entry'))objects.push([16.3,()=>person(15.59,.77,'medic',-1)]);
+    else objects.push(
+      [27.1,()=>person(16.73,10.44,'medic',-1)],
+      [28.01,()=>person(17.42,10.59,'plum',-1)],
+      [29.14,()=>person(18.23,10.91,'gold',-1)]
+    );
+  }
+  return objects;
+}
+function drawCrossing(){
+  const points=[[17,10.72,.045],[15.2,10.72,.045],[12.8,6.2,.045],[13.26,3.38,.045],[14.57,.66,.045]];
+  for(let i=1;i<points.length;i++){
+    const a=points[i-1],b=points[i],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.48);
+    const at=t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,.045];
+    for(let j=0;j<n;j++)path([at(j/n),at((j+.56)/n)],'#9e563e',1.45);
+  }
+}
+function hintOutline(item){
+  const [x,y]=coordinates(item);
+  const [w,h,dy]=item.hit;
+  const [a,b,c,d]=[Math.round(x-w),Math.round(y+dy-h),Math.round(x+w),Math.round(y+dy+h)];
+  const color='#153e43';
+  for(const [u,v,s,t] of [[a,b,1,1],[c,b,-1,1],[a,d,1,-1],[c,d,-1,-1]]){
+    pix(u+(s>0?0:-6),v+(t>0?0:-2),7,2,'#fffbd9');
+    pix(u+(s>0?0:-1),v+(t>0?0:-6),2,7,'#fffbd9');
+    pix(u+s*2+(s>0?0:-3),v+t*2+(t>0?0:-1),4,1,color);
+  }
+}
+function markChecked(item){
+  const [x,y]=coordinates(item);
+  const a=Math.round(x+item.hit[0]*.61),b=Math.round(y-item.hit[1]*.52);
+  pix(a-5,b-5,11,11,'#f5f8df');
+  pix(a-4,b-4,9,9,'#2c6b5e');
+  pix(a-2,b,2,2,'#edf5d8');
+  pix(a,b+1,1,2,'#edf5d8');
+  pix(a+1,b-1,1,3,'#edf5d8');
+  pix(a+2,b-2,1,3,'#edf5d8');
+}
+function renderHall(){
+  pen=scene;
+  pen.clearRect(0,0,WORLD.w,WORLD.h);
+  pen.drawImage(building,0,0);
+  if(hasChange()&&!done('entry'))drawCrossing();
+  worldObjects().sort((a,b)=>a[0]-b[0]).forEach(([,draw])=>draw());
+  activeItems().filter(item=>done(item.id)).forEach(markChecked);
+  if(warmupTime!==null && warmupTime<640){
+    const [x,y]=project(player.x,player.y);
+    const lift=Math.floor(warmupTime/100);
+    pix(x-7,y-36-lift,2,4,'#fff1a6');
+    pix(x+1,y-40-lift,2,5,'#fff1a6');
+    pix(x+6,y-35-lift,4,2,'#fff1a6');
+  }
+  if(beacon)hintOutline(beacon);
+  if(hover && hover!==beacon)hintOutline(hover);
+  const [scale,ox,oy]=cameraTransform();
+  screen.setTransform(camera.ratio,0,0,camera.ratio,0,0);
+  screen.clearRect(0,0,camera.w,camera.h);
+  screen.imageSmoothingEnabled=false;
+  screen.drawImage(scratch,Math.round(ox),Math.round(oy),Math.round(WORLD.w*scale),Math.round(WORLD.h*scale));
+}
+function cameraTransform(){
+  const scale=camera.base*camera.zoom;
+  return [scale,(camera.w-WORLD.w*scale)/2+camera.x,(camera.h-WORLD.h*scale)/2+camera.y];
+}
+function sizeMap(){
+  const {width,height}=map.getBoundingClientRect();
+  if(!width || !height)return;
+  camera.w=width;
+  camera.h=height;
+  camera.ratio=Math.min(window.devicePixelRatio || 1,2);
+  camera.base=Math.min(width/WORLD.w,height/WORLD.h);
+  map.width=Math.round(width*camera.ratio);
+  map.height=Math.round(height*camera.ratio);
+  if(camera.zone!==null)focusThird(camera.zone);
+  else{
+    constrainCamera();
+    renderHall();
+  }
+}
+function constrainCamera(){
+  const s=camera.base*camera.zoom;
+  const maxX=Math.max(0,(WORLD.w*s-camera.w)/2+24);
+  const maxY=Math.max(0,(WORLD.h*s-camera.h)/2+19);
+  camera.x=camera.zoom===1?0:clamp(camera.x,-maxX,maxX);
+  camera.y=camera.zoom===1?0:clamp(camera.y,-maxY,maxY);
+}
+function setZoom(zoom,x=camera.w/2,y=camera.h/2,anchor=mapPoint(x,y),zone=null){
+  camera.zone=zone;
+  camera.zoom=clamp(zoom,1,3);
+  const scale=camera.base*camera.zoom;
+  camera.x=x-camera.w/2+(WORLD.w/2-anchor[0])*scale;
+  camera.y=y-camera.h/2+(WORLD.h/2-anchor[1])*scale;
+  constrainCamera();
+  updateMapTools();
+  renderHall();
+}
+function updateMapTools(){
+  map.classList.toggle('is-zoomed',camera.zoom>1);
+  $('zoom-out').disabled=camera.zoom<=1;
+  $('zoom-in').disabled=camera.zoom>=3;
+  document.querySelectorAll('[data-zone]').forEach(button=>{
+    button.setAttribute('aria-pressed',String(Number(button.dataset.zone)===camera.zone));
+  });
+}
+function focusThird(zone){
+  const zoom=camera.w<=540?2.15:1.62;
+  const anchor=project(sections[zone],5.95,1.05);
+  setZoom(zoom,camera.w/2,camera.h/2,anchor,zone);
+}
+function fit(){
+  camera.zoom=1;camera.x=0;camera.y=0;camera.zone=null;
+  updateMapTools();
+  renderHall();
+}
+function mapPoint(x,y){
+  const [s,ox,oy]=cameraTransform();
+  return [(x-ox)/s,(y-oy)/s];
+}
+function localPoint(e){
+  const rect=map.getBoundingClientRect();
+  return [e.clientX-rect.left,e.clientY-rect.top];
+}
+function unproject(px,py){
+  const diff=(px-WORLD.x)/WORLD.step,sum=(py-WORLD.y)/WORLD.rise;
+  return [(sum+diff)/2,(sum-diff)/2];
+}
+function pick(px,py){
+  let best=null,bestScore=1.35;
+  for(const item of activeItems()){
+    const [x,y]=coordinates(item);
+    const [w,h,dy]=item.hit;
+    let score=((px-x)/w)**2+((py-y-dy)/h)**2;
+    if(item.id==='curtain'){
+      const laneX=done('curtain')?LANE.clearedX:LANE.startX;
+      for(const marker of LANE.markers){
+        const [cx,cy]=project(laneX,marker,.23);
+        score=Math.min(score,((px-cx)/12)**2+((py-cy)/12)**2);
+      }
+    }
+    if(score<bestScore){bestScore=score;best=item;}
+  }
+  return best;
+}
+function pointAt(x,y){
+  const target=pick(...mapPoint(x,y));
+  if(target!==hover)setHover(target);
+}
+function setHover(item){
+  hover=item;
+  const label=$('map-tip');
+  label.hidden=!hover;
+  if(hover)label.textContent=hover.label+(done(hover.id)?' · checked':'');
+  map.classList.toggle('is-over',Boolean(hover));
+  renderHall();
+}
+function hallPoint(x,y){
+  return [clamp(x,.55,WORLD.length-.52),clamp(y,.60,WORLD.depth-.42)];
+}
+function throughCurtain(x1,y1,x2,y2){
+  return DIVIDERS.some(x=>{
+    if((x1<x)===(x2<x))return false;
+    const t=(x-x1)/(x2-x1);
+    return y1+(y2-y1)*t<WALKWAY-.12;
+  });
+}
+function keyboardStep(dx,dy){
+  let [x,y]=hallPoint(player.x+dx,player.y+dy);
+  if(throughCurtain(player.x,player.y,x,y))x=player.x;
+  Object.assign(player,{x,y});
+}
+function moveCoach(x,y){
+  [x,y]=hallPoint(x,y);
+  for(const divide of DIVIDERS){
+    if(y<WALKWAY && Math.abs(x-divide)<.16)x=divide+(player.x<divide?-.18:.18);
+  }
+  player.route=throughCurtain(player.x,player.y,x,y)?
+    [[player.x,WALKWAY],[x,WALKWAY],[x,y]]:[[x,y]];
+  if(motion.matches){
+    Object.assign(player,{x,y,route:[]});
+    renderHall();
+  }else scheduleFrame();
+}
+function scheduleFrame(){
+  if(!frame){lastFrame=0;frame=requestAnimationFrame(tick);}
+}
+function tick(now){
+  const dt=lastFrame?Math.min((now-lastFrame)/1000,.035):.016;
+  lastFrame=now;
+  frame=0;
+  if(pressed.size){
+    let dx=0,dy=0;
+    pressed.forEach(key=>{dx+=moves[key][0];dy+=moves[key][1];});
+    const length=Math.hypot(dx,dy);
+    if(length){
+      const advance=speed*dt;
+      keyboardStep(dx/length*advance,dy/length*advance);
+      if(dx!==dy)player.face=dx-dy<0?-1:1;
+    }
+  }else if(player.route.length){
+    const [tx,ty]=player.route[0],dx=tx-player.x,dy=ty-player.y;
+    const distance=Math.hypot(dx,dy),advance=speed*dt;
+    if(dx!==dy)player.face=dx-dy<0?-1:1;
+    if(distance<=advance){Object.assign(player,{x:tx,y:ty});player.route.shift();}
+    else{player.x+=dx*advance/distance;player.y+=dy*advance/distance;}
+  }
+  if(warmupTime!==null){
+    warmupTime+=dt*1000;
+    if(warmupTime>1550)warmupTime=null;
+  }
+  const walking=Boolean(player.route.length || pressed.size);
+  player.step=walking && !motion.matches ? Math.floor(now/120)%2 : 0;
+  renderHall();
+  if(walking || warmupTime!==null)frame=requestAnimationFrame(tick);
+}
+function nearest(){
+  const sorted=activeItems().filter(item=>!throughCurtain(player.x,player.y,item.point[0],item.point[1]))
+    .map(item=>[item,Math.hypot(item.point[0]-player.x,item.point[1]-player.y)]).sort((a,b)=>a[1]-b[1]);
+  return sorted[0]?.[1]<2.05?sorted[0][0]:null;
+}
+function walkTo(item){
+  const [x,y]=item.point;
+  const offset=item.id==='curtain'?.62:(x>10?-.64:.63);
+  moveCoach(x+offset,y+(y>8?-.64:.68));
+}
+function inspectFromMap(item){
+  beacon=null;
+  walkTo(item);
+  showInspection(item);
+}
+function activateAt(x,y){
+  const world=mapPoint(x,y);
+  const item=pick(...world);
+  if(item){inspectFromMap(item);return;}
+  beacon=null;
+  const [gx,gy]=unproject(...world);
+  moveCoach(gx,gy);
+}
+function pinchMetrics(){
+  const [a,b]=Array.from(pointers.values());
+  if(!b)return null;
+  return [(a[0]+b[0])/2,(a[1]+b[1])/2,Math.hypot(a[0]-b[0],a[1]-b[1])];
+}
+map.addEventListener('pointerdown',e=>{
+  if(e.button!==0)return;
+  if(e.pointerType==='mouse')map.focus({preventScroll:true});
+  const point=localPoint(e);
+  pointers.set(e.pointerId,point);
+  map.setPointerCapture(e.pointerId);
+  if(pointers.size===1)gesture={start:point,x:camera.x,y:camera.y,drag:false,pinch:null};
+  if(pointers.size===2){
+    const [x,y,d]=pinchMetrics();
+    gesture={...gesture,drag:true,pinch:{d,anchor:mapPoint(x,y),zoom:camera.zoom}};
+  }
+});
+map.addEventListener('pointermove',e=>{
+  const [x,y]=localPoint(e);
+  if(!pointers.has(e.pointerId)){
+    if(e.pointerType==='mouse')pointAt(x,y);
+    return;
+  }
+  pointers.set(e.pointerId,[x,y]);
+  if(!gesture)return;
+  if(pointers.size>=2 && gesture.pinch){
+    const [cx,cy,d]=pinchMetrics();
+    setZoom(gesture.pinch.zoom*d/Math.max(1,gesture.pinch.d),cx,cy,gesture.pinch.anchor);
+    return;
+  }
+  const dx=x-gesture.start[0],dy=y-gesture.start[1];
+  if(Math.hypot(dx,dy)>6 || gesture.drag){
+    gesture.drag=true;
+    if(camera.zoom>1){
+      camera.x=gesture.x+dx;camera.y=gesture.y+dy;
+      constrainCamera();
+      map.classList.add('is-dragging');
+      renderHall();
+    }
+  }
+});
+function endPointer(e){
+  if(!pointers.has(e.pointerId))return;
+  const previous=gesture;
+  pointers.delete(e.pointerId);
+  if(pointers.size){
+    gesture={start:Array.from(pointers.values())[0],x:camera.x,y:camera.y,drag:true,pinch:null};
+    return;
+  }
+  gesture=null;
+  map.classList.remove('is-dragging');
+  if(e.type==='pointerup' && previous && !previous.drag)activateAt(...localPoint(e));
+}
+map.addEventListener('pointerup',endPointer);
+map.addEventListener('pointercancel',endPointer);
+map.addEventListener('lostpointercapture',endPointer);
+map.addEventListener('pointerleave',()=>{if(!pointers.size)setHover(null);});
+map.addEventListener('keydown',e=>{
+  const key=e.key.length===1?e.key.toLowerCase():e.key;
+  if(moves[key]){
+    e.preventDefault();
+    if(e.shiftKey && camera.zoom>1){
+      const [x,y]=moves[key];
+      camera.x-=(x-y)*16;
+      camera.y-=(x+y)*16;
+      constrainCamera();
+      renderHall();
+      return;
+    }
+    if(!e.repeat || motion.matches){
+      const [dx,dy]=moves[key];
+      const step=.24;
+      player.route=[];
+      keyboardStep(dx*step,dy*step);
+      if(dx!==dy)player.face=dx-dy<0?-1:1;
+      renderHall();
+    }
+    if(!motion.matches){
+      pressed.add(key);
+      scheduleFrame();
+    }
+  }else if(key==='Enter' || key===' '){
+    e.preventDefault();
+    const target=nearest();
+    if(target)inspectFromMap(target);
+    else announce('Move closer to an object or open the Inspection guide.');
+  }else if(key==='+' || key==='=' || key==='-'){
+    e.preventDefault();
+    setZoom(camera.zoom+(key==='-'?-.4:.4));
+  }
+});
+const releaseKeys=()=>{
+  pressed.clear();
+  player.route=[];
+};
+window.addEventListener('keyup',e=>{
+  const key=e.key.length===1?e.key.toLowerCase():e.key;
+  if(pressed.delete(key) && !pressed.size)releaseKeys();
+});
+map.addEventListener('blur',()=>{if(pressed.size)releaseKeys();});
+$('zoom-out').onclick=()=>setZoom(camera.zoom-.4);
+$('zoom-in').onclick=()=>setZoom(camera.zoom+.4);
+$('reset-view').onclick=fit;
+document.querySelectorAll('[data-zone]').forEach(button=>{button.onclick=()=>focusThird(Number(button.dataset.zone));});
+new ResizeObserver(sizeMap).observe($('stage'));
+
+/* Inspection, decisions and the readiness debrief. */
+const dialog=$('dialog'), content=$('dialog-content');
+let returnFocus=null;
+function announce(msg){$('announcer').textContent=msg;}
+function openWindow(kicker,title,body){
+  if(!dialog.open)returnFocus=document.activeElement;
+  $('dialog-kicker').textContent=kicker;
+  $('dialog-title').textContent=title;
+  content.innerHTML=body;
+  if(!dialog.open)dialog.showModal();
+  content.scrollTop=0;
+  $('dialog-title').focus({preventScroll:true});
+}
+$('close-dialog').onclick=()=>dialog.close();
+dialog.addEventListener('close',()=>{
+  if(returnFocus instanceof HTMLElement && returnFocus.isConnected)returnFocus.focus({preventScroll:true});
+  renderHall();
+});
+const standardIntro=item=>`<p class="evidence">${item.evidence}</p>`;
+const options=(name,choices,key)=>choices.map((label,i)=>`<label class="option"><input type="radio" required name="${name}" value="${i}"${i===key?' checked':''}><span>${label}</span></label>`).join('');
+const ratingSelect=(name,label,key)=>`<label><span class="field-label">${label}</span><select required name="${name}"><option value="">Choose…</option>${scaleLabels[name].map((s,i)=>`<option value="${i+1}"${key===i+1?' selected':''}>${i+1} · ${s}</option>`).join('')}</select></label>`;
+const ratings=(l,s)=>`${scaleLabels.l[l-1]} × ${scaleLabels.s[s-1]} (${l*s}/9)`;
+function showInspection(item){
+  if(done(item.id))showApplied(item);
+  else showAssessment(item);
+}
+function showAssessment(item,draft={}){
+  openWindow('Inspect · assess',item.title,`${standardIntro(item)}
+    <form id="assessment-form">
+      <fieldset><legend>Who could be harmed, and how?</legend>${options('who',item.people,draft.who)}</fieldset>
+      <div class="form-grid">${ratingSelect('l','Likelihood',draft.l)}${ratingSelect('s','Severity',draft.s)}</div>
+      <p class="sr">Rate the initial situation before you add a control.</p>
+      <div class="feedback" id="assessment-feedback" role="status" hidden></div>
+      <button class="cta warm" type="submit">Continue to control measures <span aria-hidden="true">→</span></button>
+      <details class="record"><summary>How do I choose a rating?</summary><p>Likelihood means the chance of harm in this activity. Severity means how serious the harm could plausibly be. The score helps you discuss what needs attention.</p><p>1 Unlikely or minor · 2 Possible or moderate · 3 Likely or serious.</p></details>
+    </form>`);
+  $('assessment-form').onsubmit=e=>{
+    e.preventDefault();
+    const data=new FormData(e.currentTarget);
+    const who=+data.get('who'),l=+data.get('l'),s=+data.get('s');
+    const message=$('assessment-feedback');
+    if(who!==item.who){
+      message.textContent='Revisit who is exposed and what could happen to them. Use the detail from the inspection.';
+      message.hidden=false;
+    }else if(!item.range[0].includes(l) || !item.range[1].includes(s)){
+      message.textContent=item.rating+' Use that evidence to reconsider your rating.';
+      message.hidden=false;
+    }else{
+      showControl(item,{who,l,s});
+    }
+  };
+}
+function showControl(item,draft){
+  openWindow('Inspect · act',item.title,`${standardIntro(item)}
+    <div class="good"><p><strong>Initial risk</strong> · ${ratings(draft.l,draft.s)}</p><p>${item.rating}</p></div>
+    <form id="control-form">
+      <fieldset><legend>What will you do before the session?</legend>${options('control',item.actions.map(([action])=>action))}</fieldset>
+      <div class="feedback" id="control-feedback" role="status" hidden></div>
+      <div class="dialog-actions"><button class="secondary" type="button" id="back-assess">Change rating</button><button class="cta warm" type="submit">Apply decision</button></div>
+    </form>`);
+  $('back-assess').onclick=()=>showAssessment(item,draft);
+  $('control-form').onsubmit=e=>{
+    e.preventDefault();
+    const a=+new FormData(e.currentTarget).get('control');
+    if(a!==item.best){
+      $('control-feedback').textContent=item.actions[a][1]+' Try a different control.';
+      $('control-feedback').hidden=false;
+      return;
+    }
+    const before=hasChange();
+    progress.checks[item.id]={l:draft.l,s:draft.s,a};
+    saveProgress();
+    updateBoard();
+    if(!before && hasChange())announce('Change of plan. A group is waiting by the Third 3 curtain gap.');
+    else announce(item.title+' checked.');
+    showApplied(item,!before && hasChange());
+  };
+}
+function showApplied(item,newEvent){
+  const record=progress.checks[item.id];
+  const maintained=item.id==='cones';
+  openWindow(maintained?'Check recorded':'Control applied',item.title,`
+    <div class="good"><p><strong>${item.actions[record.a][0]}</strong></p><p>${item.people[item.who]}</p><p>Initial risk · ${ratings(record.l,record.s)}</p></div>
+    <p><strong>After the control</strong><br>${item.residual}</p>
+    <p><strong>Who does it</strong><br>${item.owner}</p>
+    <p><strong>Check it works</strong><br>${item.check}</p>
+    ${newEvent?'<div class="feedback"><strong>Change of plan</strong> · Another group needs to cross the warm-up court from Third 3. Walk to the end of the curtain to check.</div>':''}
+    <div class="dialog-actions"><button class="secondary" id="back-map">Back to the hall</button>${done('entry')?'<button class="cta" id="applied-review">Review readiness</button>':''}</div>`);
+  $('back-map').onclick=()=>dialog.close();
+  if($('applied-review'))$('applied-review').onclick=showReview;
+}
+function updateBoard(){
+  const count=activeItems().filter(item=>done(item.id)).length;
+  const total=activeItems().length;
+  $('count').textContent=`${count} / ${total}`;
+  $('count').setAttribute('aria-label',`${count} of ${total} checks complete`);
+  $('segments').replaceChildren(...activeItems().map(item=>{
+    const segment=document.createElement('span');
+    segment.className='segment'+(item.id==='entry'?' event':'')+(done(item.id)?' filled':'');
+    return segment;
+  }));
+  $('change-card').hidden=!hasChange() || done('entry');
+  $('shift-title').textContent=progress.started?'Warm-up started':hasChange()&&!done('entry')?'Warm-up on hold':'Before the warm-up';
+  $('shift-caption').textContent=progress.started?'The group has moved onto the court.':hasChange()&&!done('entry')?'Keep players by the benches.':'Players are gathering by the benches.';
+  $('map-tag').textContent=progress.started?'Warm-up in progress':done('entry')?'Checks complete':hasChange()?'Change of plan':'Session set-up';
+  $('map-tag').classList.toggle('change',hasChange() && !done('entry'));
+  $('phase-line').textContent=progress.started?'Keep monitoring the controls as the session progresses.':done('entry')?'You’ve checked the hall and responded to the change. Review your decisions before starting.':hasChange()?'The initial checks are complete. Reassess before you start.':'Check the middle court, the benches and the shared routes. Speak to anyone who needs your attention.';
+  renderHall();
+}
+function showGuide(){
+  openWindow('Explore the hall','Inspection guide',`
+    <p>Pick a point to inspect it. Open a clue if you’d like to find it on the map yourself.</p>
+    <details class="record"><summary>Clues for the map</summary><ul>${activeItems().filter(item=>!done(item.id)).map(item=>`<li>${item.clue}</li>`).join('') || '<li>All checks are complete. Review any point below.</li>'}</ul></details>
+    <div class="deck">${activeItems().map(item=>`<button type="button" data-point="${item.id}"><strong>${item.label}</strong><small>${done(item.id)?'✓ Checked':item.id==='entry'?'New check':'Inspect →'}</small></button>`).join('')}</div>`);
+  content.querySelectorAll('[data-point]').forEach(button=>button.onclick=()=>{
+    const item=activeItems().find(point=>point.id===button.dataset.point);
+    inspectFromMap(item);
+  });
+}
+function showHelp(){
+  openWindow('Game controls','How to play',`
+    <ol><li><strong>Explore.</strong> Tap the hall to move the coach. Tap people or equipment to inspect. Use the Inspection guide for clues or direct access.</li>
+    <li><strong>Assess.</strong> Use what you see or hear to decide who could be harmed, how likely it is and how serious it could be.</li>
+    <li><strong>Act and review.</strong> Apply a control, see what changes in the hall and check what needs monitoring. Reassess if the situation changes.</li></ol>
+    <p><strong>Map controls</strong><br>Choose a third to zoom in. Fit hall shows all three again. Pinch or use + and − to zoom and drag to look around. The coach crosses between thirds through the near-side walkway. On a keyboard, focus the map and walk with the arrow keys or W A S D. Press Enter to inspect nearby. Hold Shift with an arrow key to pan a zoomed view.</p>
+    <p>Completed checks and reflection notes are saved on this browser when storage is available.</p>
+    <button class="cta" id="start-explore">Explore the hall</button>`);
+  $('start-explore').onclick=()=>dialog.close();
+}
+function showReference(){
+  openWindow('Coach’s reference','Risk rating guide',`
+    <p>The <strong>hazard</strong> is something that could cause harm. <strong>Risk</strong> asks how likely harm is and how serious it could be in this situation.</p>
+    <div class="good"><p><strong>Likelihood</strong> · 1 Unlikely, 2 Possible, 3 Likely.</p><p><strong>Severity</strong> · 1 Minor, 2 Moderate, 3 Serious.</p></div>
+    <p>Multiply the two ratings to create a discussion score. The game accepts several judgements where the evidence supports them. Consider acting on a serious potential consequence even when harm seems unlikely.</p>
+    <p>Consider removing the hazard or changing the activity or layout to separate people from it. Once a control is in place, check it works and consider what risk remains.</p>
+    <h3>Further reading</h3>
+    <ul><li><a href="https://www.hse.gov.uk/simple-health-safety/risk/steps-needed-to-manage-risk.htm" target="_blank" rel="noopener">HSE risk management steps</a></li>
+    <li><a href="https://www.thefa.com/get-involved/goalpost-safety" target="_blank" rel="noopener">The FA goalpost safety guidance</a></li>
+    <li><a href="https://www.afpe.org.uk/page/Safe_Practice_in_PESSPA" target="_blank" rel="noopener">afPE Safe Practice in PE, School Sport and Physical Activity</a></li>
+    <li><a href="https://www.sja.org.uk/first-aid-advice/fainting/" target="_blank" rel="noopener">St John Ambulance guidance on fainting</a></li></ul>`);
+}
+function reportText(){
+  const lines=['BEFORE THE WHISTLE','Marjon sports hall · middle third · indoor football','16 players aged 12–14 · running warm-up and small-sided games',''];
+  for(const item of activeItems()){
+    const record=progress.checks[item.id];
+    if(!record)continue;
+    lines.push(item.title,item.evidence,
+      'Who and how: '+item.people[item.who],
+      'Initial risk: '+ratings(record.l,record.s),
+      'Decision: '+item.actions[record.a][0],
+      'Who acts: '+item.owner,
+      'After the control: '+item.residual,
+      'Review: '+item.check,'');
+  }
+  lines.push(progress.started?'Warm-up started in the scenario.':'Hall checks completed. Warm-up on hold.','', 'Reflection','Which control would you check again once the warm-up starts, and why?',
+    progress.reflection.trim() || '','Practice scenario. Follow local procedures in real sessions.');
+  return lines.join('\r\n');
+}
+function showReview(){
+  const complete=done('entry')&&hasChange();
+  const remainder=activeItems().filter(item=>!done(item.id));
+  const approved=activeItems().filter(item=>done(item.id));
+  const recordCards=approved.map(item=>{
+    const r=progress.checks[item.id];
+    return `<details class="record"><summary>${item.title} <small>· ${r.l*r.s}/9 initial</small></summary>
+      <dl><dt>Who and how</dt><dd>${item.people[item.who]}</dd>
+      <dt>Initial risk</dt><dd>${ratings(r.l,r.s)}</dd><dt>Control</dt><dd>${item.actions[r.a][0]}</dd>
+      <dt>Who acts</dt><dd>${item.owner}</dd><dt>After the control</dt><dd>${item.residual}</dd>
+      <dt>What to review</dt><dd>${item.check}</dd></dl><p><strong>${item.principle}</strong></p></details>`;
+  }).join('');
+  openWindow('Coach’s log',progress.started?'Warm-up started':complete?'Ready for the warm-up':'Checks still to make',`
+    <div class="status-box${complete?' good':''}"><strong>${complete?'Scenario complete':`${remainder.length} ${remainder.length===1?'check remains':'checks remain'}`}</strong>
+      <p>${progress.started?'Keep checking that your controls work during the session.':complete?'You’ve applied the controls and cleared the crossing. Start the warm-up when you’re ready.':'Keep the warm-up on hold while you inspect the remaining areas.'}</p></div>
+    ${complete&&!progress.started?'<button class="cta warm" id="start-warmup">Blow the whistle <span aria-hidden="true">→</span></button>':''}
+    ${remainder.length?`<div class="deck">${remainder.map(item=>`<button type="button" data-point="${item.id}"><strong>${item.label}</strong><small>Inspect →</small></button>`).join('')}</div>`:''}
+    ${approved.length?`<h3>Assessment record</h3>${recordCards}`:''}
+    ${complete?`<div><label class="field-label" for="reflection">Which control would you check again once the warm-up starts, and why?</label><textarea id="reflection" maxlength="1800" placeholder="Write a short reflection…"></textarea></div>
+      <div class="dialog-actions"><button class="secondary" id="review-return">Back to the hall</button><button class="cta" id="export">Download assessment</button></div>`:''}`);
+  content.querySelectorAll('[data-point]').forEach(button=>button.onclick=()=>inspectFromMap(activeItems().find(item=>item.id===button.dataset.point)));
+  if(!complete)return;
+  if($('start-warmup'))$('start-warmup').onclick=()=>{
+    progress.started=true;
+    saveProgress();
+    dialog.close();
+    fit();
+    updateBoard();
+    if(!motion.matches){warmupTime=0;scheduleFrame();}
+    $('stage').scrollIntoView({block:'nearest'});
+    announce('Warm-up started. Keep monitoring the controls.');
+  };
+  $('reflection').value=progress.reflection;
+  $('reflection').oninput=e=>{progress.reflection=e.currentTarget.value;saveProgress();};
+  $('review-return').onclick=()=>dialog.close();
+  $('export').onclick=()=>{
+    const blob=new Blob([reportText()],{type:'text/plain;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement('a');
+    link.href=url;
+    link.download='before-the-whistle-assessment.txt';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+    announce('Assessment downloaded.');
+  };
+}
+$('open-guide').onclick=showGuide;
+$('help').onclick=showHelp;
+$('open-reference').onclick=showReference;
+$('review').onclick=showReview;
+$('locate-change').onclick=()=>{
+  const item=scenarios.at(-1);
+  focusThird(2);
+  beacon=item;
+  map.focus({preventScroll:true});
+  $('stage').scrollIntoView({block:'nearest'});
+  setHover(null);
+  announce('Crossing highlighted by the near end of the Third 3 curtain. Tap the waiting group or open the Inspection guide.');
+};
+$('restart').onclick=()=>{
+  openWindow('New attempt','Restart this scenario?',`
+    <p>This clears your hall checks and your reflection on this browser.</p>
+    <div class="dialog-actions"><button class="secondary" id="cancel-restart">Keep playing</button><button class="cta warm" id="confirm-restart">Restart scenario</button></div>`);
+  $('cancel-restart').onclick=()=>dialog.close();
+  $('confirm-restart').onclick=()=>{
+    progress={checks:{},reflection:'',started:false};
+    warmupTime=null;
+    saveProgress();
+    Object.assign(player,{...START,route:[]});
+    beacon=null;
+    setHover(null);
+    fit();
+    updateBoard();
+    dialog.close();
+    announce('New attempt started.');
+  };
+};
+updateMapTools();
+sizeMap();
+updateBoard();
+</script>
+</body>
+</html>
