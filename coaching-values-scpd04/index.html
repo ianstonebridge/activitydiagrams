@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#003d50">
+<title>Personal coaching values | SCPD04</title>
+<style>
+:root{
+  color-scheme:light;--ink:#18323c;--muted:#4b6570;--primary:#003d50;--sea:#006b65;--sky:#0071bc;--heather:#8b3556;
+  --paper:#eef5f7;--panel:#fff;--line:#ccdce2;--wash:#e9f5f2;--focus:#0071bc;
+  font:100%/1.5 'Atkinson Hyperlegible',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink)}
+h1,h2,h3,p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+a{color:#005a88;text-underline-offset:3px}
+.wrap{max-width:86rem;margin:auto;padding-inline:clamp(1rem,3.5vw,3rem)}
+.hero{
+  background:linear-gradient(112deg,#003546,#074d60);color:#fff;
+  border-bottom:5px solid #00857e;overflow:hidden
+}
+.hero .wrap{position:relative;padding-block:clamp(1.45rem,3.5vw,3rem);isolation:isolate}
+.hero .wrap::before,.hero .wrap::after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid #99c8cd45;border-radius:1.4rem;
+  width:clamp(10rem,24vw,20rem);aspect-ratio:1.55;right:clamp(2rem,8vw,8rem);top:25%;
+  background:linear-gradient(135deg,#459fa64a,#84d1bf0b);transform:rotate(-13deg)
+}
+.hero .wrap::after{transform:rotate(9deg);right:clamp(1rem,5vw,4.5rem);top:38%;background:linear-gradient(135deg,#18678082,#abd9d114)}
+.module{font-weight:760;color:#c2e8e4;font-size:.92rem;margin-bottom:.38rem}
+h1{font-size:clamp(2rem,5vw,4rem);line-height:1.035;letter-spacing:-.055em}
+.hero p:last-child{margin-top:.6rem;max-width:43ch;color:#f2faf9}
+main{padding-block:1rem 2rem}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem;margin-bottom:1rem}
+.steps button{
+  display:flex;align-items:center;text-align:left;gap:.65rem;
+  min-height:3.25rem;background:#fff;border:1px solid var(--line);border-radius:.85rem;padding:.5rem .72rem;
+  font-weight:730
+}
+.steps button[aria-current="step"]{background:var(--primary);color:#fff;border-color:var(--primary)}
+.step-index{display:grid;place-items:center;flex:0 0 1.65rem;height:1.65rem;border-radius:50%;background:#dfedea;color:var(--primary);font-size:.84rem}
+.steps button[aria-current="step"] .step-index{background:#bde7df}
+.steps button[aria-disabled="true"]{color:var(--muted);background:#e7f0f2;cursor:default}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(17.5rem,.42fr);gap:1rem;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:1rem;min-width:0;overflow-wrap:anywhere}
+.pad{padding:clamp(1rem,2.4vw,1.45rem)}
+h2{color:var(--primary);font-size:clamp(1.35rem,3vw,1.9rem);line-height:1.16;letter-spacing:-.035em}
+h3{color:var(--primary);font-size:1.22rem;line-height:1.2;letter-spacing:-.02em}
+.sub{color:var(--muted);margin-top:.45rem}
+.deck-head{display:flex;justify-content:space-between;align-items:flex-end;gap:.8rem 1.1rem;flex-wrap:wrap;padding-bottom:1rem}
+.search{flex:0 1 16.5rem}
+.search label{display:block;font-size:.84rem;font-weight:750;margin-bottom:.28rem}
+input[type="search"],input[type="text"],textarea{background:#fbfdfe;width:100%;border:1px solid #9fb8c3;border-radius:.62rem;padding:.62rem .72rem}
+input[type="search"],input[type="text"]{min-height:44px}
+.custom{margin:0 0 .7rem;background:var(--wash);border:1px solid #b5d2cc;border-radius:.68rem}
+.custom summary{min-height:44px;padding:.62rem .75rem;color:var(--sea);font-weight:750;cursor:pointer}
+.custom form{padding:0 .75rem .75rem}
+.custom label{display:block;margin:.65rem 0 .24rem;font-weight:720}
+.custom textarea{min-height:4.4rem;resize:vertical}
+.custom [aria-invalid="true"]{border-color:var(--heather)}
+.deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;padding:.2rem .26rem .3rem;align-items:stretch;max-height:min(63vh,39rem);overflow:auto;scrollbar-color:#89aebb #eaf3f5}
+.value{
+  --edge:#0071bc;--tint:#eff7fc;
+  min-width:0;display:flex;flex-direction:column;gap:.34rem;padding:.63rem .65rem .6rem;
+  border:1px solid var(--line);border-top:3px solid var(--edge);border-radius:.75rem;background:var(--tint)
+}
+.value:nth-child(4n+2){--edge:#00857e;--tint:#eef8f5}
+.value:nth-child(4n+3){--edge:#8b3556;--tint:#fbf2f7}
+.value:nth-child(4n+4){--edge:#003d50;--tint:#f0f6f8}
+.value[draggable="true"]{cursor:grab}
+.value-top{display:flex;justify-content:space-between;align-items:start;gap:.3rem}
+.value strong{color:var(--primary);font-size:1rem;line-height:1.26}
+.value p{font-size:.86rem;color:#334d56;flex:1;line-height:1.36}
+.grip{color:var(--primary);display:grid;place-items:center;flex:none;width:1.65rem;height:1.55rem;touch-action:none;cursor:grab;font-size:1.16rem;line-height:1;user-select:none}
+.add,.remove,.quiet,.primary{
+  font-weight:730;border-radius:.62rem;min-height:44px;padding:.5rem .75rem;
+}
+.add,.remove,.quiet{background:#fff;border:1px solid #acc2c9;color:var(--primary)}
+.add{align-self:flex-start;font-size:.86rem;padding:.28rem .6rem}
+.add:hover,.quiet:hover,.remove:hover{background:#e7f3f1}
+.primary{background:var(--primary);border:1px solid var(--primary);color:#fff}
+.primary:hover{background:#05576a}
+.primary:disabled,.add:disabled{background:#edf2f2;color:#42606a;border-color:#c5d6db}
+.selection{position:sticky;top:.65rem}
+.selection-head{display:flex;align-items:start;justify-content:space-between;gap:.55rem;flex-wrap:wrap}
+.count{background:var(--primary);border-radius:999px;color:#fff;padding:.23rem .65rem;font-weight:750;font-size:.87rem;white-space:nowrap}
+.slots{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem;margin:.75rem 0 .9rem}
+.slots span{height:.33rem;background:#dce7ea;border-radius:999px}
+.slots span.filled{background:#00857e}
+.drop-zone{padding:.65rem;border:2px dashed #89aeb6;border-radius:.8rem;background:#f4fafb;min-height:7.3rem}
+.drop-zone.over{border-color:var(--sea);background:#d9efe8}
+.empty{margin:.25rem .15rem;font-size:.92rem;color:var(--muted)}
+.picks{margin:0;padding:0;list-style:none;display:grid;gap:.43rem}
+.pick{background:#fff;border:1px solid var(--line);border-radius:.65rem;padding:.49rem .5rem .48rem .65rem}
+.pick-head{display:flex;justify-content:space-between;gap:.45rem;align-items:center}
+.remove{width:44px;font-size:1.25rem;padding:0;flex:none}
+.pick details{font-size:.86rem}
+.pick summary{color:var(--sea);cursor:pointer;min-height:30px;padding-block:.14rem}
+.pick textarea{min-height:4.2rem;font-size:.88rem}
+.pick label{display:block;margin:.2rem 0;font-weight:700}
+.actions{display:flex;gap:.52rem;flex-wrap:wrap;margin-top:.85rem}
+.selection .primary{width:100%}
+.feedback{font-size:.86rem;color:var(--muted);margin-top:.55rem}
+.status{color:#264852;background:#e0eef1;border-radius:.6rem;padding:.55rem .75rem;margin-bottom:.75rem;font-size:.91rem}
+.editor-grid{display:grid;grid-template-columns:minmax(12rem,.31fr) minmax(0,1fr);gap:1rem;align-items:start}
+.editor-nav{display:grid;gap:.42rem;margin-top:.65rem}
+.editor-nav button{
+  display:flex;justify-content:space-between;align-items:center;gap:.4rem;text-align:left;min-height:44px;
+  padding:.55rem .67rem;border:1px solid var(--line);border-radius:.56rem;background:#fbfdfe;font-weight:720
+}
+.editor-nav button[aria-current="true"]{background:#e4f3ef;border-color:var(--sea);color:#004b47}
+.editor-nav button span{color:var(--sea)}
+.editor label{display:block;margin-top:.85rem;margin-bottom:.25rem;font-weight:730}
+.editor textarea{min-height:clamp(5.5rem,12vw,7.5rem);resize:vertical}
+.reference,.example{border-left:4px solid #00857e;background:#edf7f4;border-radius:0 .6rem .6rem 0;padding:.72rem .85rem;margin-top:.7rem}
+.reference p+p,.example p+p{margin-top:.4rem}
+.example summary{min-height:30px;cursor:pointer;font-weight:750;color:#005951}
+.example p{font-size:.91rem}
+.preview-head{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:.6rem 1rem;margin-bottom:.6rem}
+.preview-head .actions{margin:0}
+.paper{border:1px solid var(--line);border-radius:.75rem;background:white;margin-top:1rem;padding:clamp(.7rem,2.2vw,1.4rem)}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:.91rem;margin:0 0 1.08rem;text-align:left}
+th,td{border:1px solid #aac1c9;padding:.5rem .65rem;vertical-align:top;overflow-wrap:anywhere}
+thead th{background:#e9f3f5;color:var(--primary)}
+tbody th{width:23%}
+caption{text-align:left;font-weight:750;color:var(--primary);padding-bottom:.4rem}
+.paper h3{margin-bottom:.75rem}
+#manual{margin-top:.8rem;min-height:9rem}
+.ghost{position:fixed;z-index:10;pointer-events:none;translate:10px 10px;border:2px solid var(--sea);padding:.55rem .75rem;border-radius:.7rem;background:#fff;box-shadow:0 5px 16px #163d5240;font-weight:750;max-width:65vw}
+footer{font-size:.85rem;color:var(--muted);padding-bottom:1.4rem}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+@media(max-width:68rem){.deck{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:46rem){
+  .flow{grid-template-columns:minmax(0,1fr)}
+  .selection{position:relative;top:auto}
+  .deck{max-height:min(48dvh,30rem)}
+  .editor-grid{grid-template-columns:minmax(0,1fr)}
+  .editor-nav{display:flex;flex-wrap:wrap}
+  .editor-nav button{flex:1 0 auto}
+}
+@media(max-width:32rem){
+  .hero .wrap::before,.hero .wrap::after{opacity:.45}
+  .steps{gap:.3rem}
+  .steps button{flex-direction:column;justify-content:center;text-align:center;gap:.22rem;padding:.35rem .16rem;font-size:.79rem}
+  .deck{gap:.43rem}
+  .pad{padding:.78rem}
+  .value{padding:.47rem}
+  table{min-width:22rem}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="module">SCPD04 · Coaching Theory &amp; Practice</p>
+    <h1>Personal coaching values</h1>
+    <p>Choose the values that represent you as a coach, turn them into actions and prepare your essay appendix.</p>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="steps" aria-label="Worksheet stages">
+    <button type="button" data-step="select" aria-current="step"><span class="step-index" aria-hidden="true">1</span>Choose values</button>
+    <button type="button" data-step="action"><span class="step-index" aria-hidden="true">2</span>Plan actions</button>
+    <button type="button" data-step="effect"><span class="step-index" aria-hidden="true">3</span>Consider effects</button>
+    <button type="button" data-step="appendix"><span class="step-index" aria-hidden="true">4</span>Essay appendix</button>
+  </nav>
+  <p id="status" class="status" role="status" hidden></p>
+  <p id="announce" class="sr" role="status"></p>
+
+  <section id="select" class="flow" aria-label="Choose your coaching values">
+    <article class="panel pad">
+      <div class="deck-head">
+        <div>
+          <h2 id="select-title" tabindex="-1">Values deck</h2>
+          <p class="sub">Drag a card into your selection, or use its Add button.</p>
+        </div>
+        <div class="search">
+          <label for="filter">Find a value</label>
+          <input id="filter" type="search" placeholder="Search names or descriptions">
+        </div>
+      </div>
+      <details id="custom-card" class="custom">
+        <summary id="custom-summary">Add your own value card</summary>
+        <form id="custom-form">
+          <label for="custom-name">Value name</label>
+          <input id="custom-name" type="text" maxlength="80" required>
+          <label for="custom-definition">Description or definition</label>
+          <textarea id="custom-definition" maxlength="500" required></textarea>
+          <p id="custom-feedback" class="feedback" role="status" hidden></p>
+          <div class="actions"><button type="submit" class="primary">Create value card</button></div>
+        </form>
+      </details>
+      <div id="deck" class="deck" aria-label="Available value cards"></div>
+      <p id="deck-empty" class="feedback" hidden>No available values match your search.</p>
+    </article>
+    <aside class="panel pad selection" aria-labelledby="selection-title">
+      <div class="selection-head">
+        <h2 id="selection-title">Your selection</h2>
+        <span id="count" class="count"></span>
+      </div>
+      <p class="sub">Choose 5–7 values that best represent you as a coach.</p>
+      <div class="slots" id="slots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="drop-zone" id="drop-zone" aria-label="Drop selected values here">
+        <p id="drop-empty" class="empty">Drop a value card here to start.</p>
+        <ul id="picks" class="picks"></ul>
+      </div>
+      <p id="selection-hint" class="feedback"></p>
+      <div class="actions">
+        <button type="button" class="primary" id="to-actions" data-go="action">Continue to actions</button>
+      </div>
+    </aside>
+  </section>
+
+  <section id="action" aria-labelledby="action-title" hidden>
+    <div class="editor-grid">
+      <aside class="panel pad">
+        <h2 id="action-title" tabindex="-1">Values in action</h2>
+        <p class="sub">Choose a value to write its action statement and describe what it looks like in practice.</p>
+        <div id="action-nav" class="editor-nav" role="group" aria-label="Values to plan"></div>
+        <p id="action-progress" class="feedback"></p>
+      </aside>
+      <article id="action-editor" class="panel pad editor"></article>
+    </div>
+  </section>
+
+  <section id="effect" aria-labelledby="effect-title" hidden>
+    <div class="editor-grid">
+      <aside class="panel pad">
+        <h2 id="effect-title" tabindex="-1">Effects on participants</h2>
+        <p class="sub">Consider what you hope the people you coach will experience as a result.</p>
+        <div id="effect-nav" class="editor-nav" role="group" aria-label="Values to consider"></div>
+        <p id="effect-progress" class="feedback"></p>
+      </aside>
+      <article id="effect-editor" class="panel pad editor"></article>
+    </div>
+  </section>
+
+  <section id="appendix" class="panel pad" aria-labelledby="appendix-title" hidden>
+    <div class="preview-head">
+      <div>
+        <h2 id="appendix-title" tabindex="-1">Essay appendix</h2>
+        <p class="sub">Copy this exercise and paste it into the appendix of your essay.</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="primary" id="copy-rich">Copy appendix</button>
+        <button type="button" class="quiet" id="copy-text">Copy plain text</button>
+      </div>
+    </div>
+    <p id="appendix-status" class="feedback" role="status"></p>
+    <div id="preview" class="paper"></div>
+    <textarea id="manual" aria-label="Plain text appendix to copy" readonly hidden></textarea>
+  </section>
+  <noscript><p>Enable JavaScript to select values and prepare your appendix.</p></noscript>
+</main>
+<footer class="wrap" id="storage-message">Your worksheet is saved in this browser as you work.</footer>
+<script>
+'use strict';
+const values = {
+  "Acceptance": "To be accepted as I am, and accept others as they are",
+  "Achievement": "To have important achievements",
+  "Adventure": "To have new and exciting experiences",
+  "Autonomy": "To be self-determined and independent",
+  "Caring": "To take care of others",
+  "Challenge": "To take on difficult tasks and problems",
+  "Change": "To have a life full of change and variety",
+  "Commitment": "To make enduring, meaningful commitments",
+  "Compassion": "To feel and act on concern for others",
+  "Cooperation": "To work collaboratively with others",
+  "Courtesy": "To be considerate and polite toward others",
+  "Creativity": "To have new and original ideas",
+  "Dependability": "To be reliable and trustworthy",
+  "Empathy": "The ability to take the perspective of another and feel what they feel",
+  "Excitement": "To have a life full of thrills and stimulation",
+  "Faithfulness": "To be loyal and true in relationships",
+  "Family": "To have a happy, loving family",
+  "Flexibility": "To adjust to new circumstances",
+  "Forgiveness": "To be forgiving of others",
+  "Friendship": "To have close, supportive friends",
+  "Fun": "To play and have fun",
+  "Generosity": "To give what I have to others",
+  "Genuineness": "To act in a manner that is true to who I am",
+  "Growth": "To keep changing and growing",
+  "Helpfulness": "To be helpful to others",
+  "Honesty": "To be honest and truthful",
+  "Humility": "To be modest and unassuming",
+  "Justice": "To promote fair and equal treatment for all",
+  "Leisure": "To take time to relax and enjoy",
+  "Love": "To feel loved and to give love to others",
+  "Mastery": "To be competent in my everyday activities",
+  "Mindfulness": "To live conscious and mindful of the present moment",
+  "Nurturance": "To take care of and nurture others",
+  "Openness": "To be open to new experiences, ideas, and options",
+  "Order": "To have a life that is well-ordered and organised",
+  "Passion": "To have deep feelings about ideas, activities, or people",
+  "Pleasure": "To feel good",
+  "Power": "To have control over others",
+  "Respect": "The consideration of others as equals",
+  "Responsibility": "To make and carry out responsible decisions",
+  "Risk": "To take risks and chances",
+  "Self-Esteem": "To feel good about myself",
+  "Self-Knowledge": "To have a deep and honest understanding of myself",
+  "Service": "To be of service to others",
+  "Tolerance": "To accept and respect those who differ from me"
+};
+const get = id => document.getElementById(id);
+const storageKey = 'scpd04-personal-coaching-values-v1';
+const steps = ['select', 'action', 'effect', 'appendix'];
+const minimum = 5;
+const maximum = 7;
+const fallbackMessage = 'Draft storage is unavailable here. Copy your appendix before closing this page.';
+let storageWorks = true;
+
+function readDraft() {
+  try {
+    return JSON.parse(localStorage.getItem(storageKey)) || {};
+  } catch {
+    storageWorks = false;
+    return {};
+  }
+}
+
+const saved = readDraft();
+const custom = Object.assign(Object.create(null), saved.custom);
+const catalogue = Object.assign(Object.create(null), values, custom);
+const state = {
+  picks: Array.isArray(saved.picks) ? [...new Set(saved.picks.filter(name => Object.hasOwn(catalogue, name)))].slice(0, maximum) : [],
+  notes: Object.assign(Object.create(null), saved.notes),
+  custom,
+  active: saved.active,
+  step: 'select'
+};
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(state));
+  } catch {
+    storageWorks = false;
+  }
+  get('storage-message').textContent = storageWorks ? 'Your worksheet is saved in this browser as you work.' : fallbackMessage;
+}
+
+function message(text) {
+  get('status').hidden = !text;
+  get('status').textContent = text;
+}
+
+function announce(text) {
+  get('announce').textContent = text;
+}
+
+const data = name => state.notes[name] ||= {};
+const definition = name => data(name).definition ?? catalogue[name];
+const filled = value => Boolean(value?.trim());
+const enough = () => state.picks.length >= minimum;
+const full = () => state.picks.length >= maximum;
+const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+  '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+}[char]));
+
+function updateSteps() {
+  for (const button of document.querySelectorAll('[data-step]')) {
+    const step = button.dataset.step;
+    if (state.step === step) button.setAttribute('aria-current', 'step');
+    else button.removeAttribute('aria-current');
+    button.setAttribute('aria-disabled', String(step !== 'select' && !enough()));
+  }
+  get('to-actions').disabled = !enough();
+}
+
+function renderDeck() {
+  const query = get('filter').value.trim().toLocaleLowerCase('en-GB');
+  const visible = Object.keys(catalogue).sort((a, b) => a.localeCompare(b, 'en-GB'))
+    .filter(name => !state.picks.includes(name) &&
+      (name + ' ' + catalogue[name]).toLocaleLowerCase('en-GB').includes(query));
+
+  get('deck').innerHTML = visible.map(name => {
+    const escaped = escape(name);
+    return '<article class="value" draggable="' + !full() + '" data-card="' + escaped + '">' +
+      '<div class="value-top"><strong>' + escaped + '</strong><span class="grip" aria-hidden="true" ' +
+      (full() ? 'hidden' : '') + '>⠿</span></div><p>' + escape(catalogue[name]) + '</p>' +
+      '<button type="button" class="add" data-add="' + escaped + '" aria-label="Add ' + escaped + '"' +
+      (full() ? ' disabled' : '') + '>Add</button></article>';
+  }).join('');
+  get('deck-empty').hidden = visible.length !== 0;
+}
+
+function renderPicks() {
+  const count = state.picks.length;
+  get('count').textContent = count + ' selected';
+  [...get('slots').children].forEach((slot, index) => slot.classList.toggle('filled', index < count));
+  get('selection-hint').textContent = full() ? 'Seven selected. Remove a value to make room for another.' :
+    enough() ? 'Your selection is ready. You can add up to ' + (maximum - count) + ' more.' :
+    'Choose ' + (minimum - count) + ' more to continue.';
+  get('drop-empty').hidden = count !== 0;
+
+  const open = new Set([...get('picks').querySelectorAll('details[open]')].map(element => element.dataset.editor));
+  get('picks').innerHTML = state.picks.map((name, index) => {
+    const escaped = escape(name);
+    const id = 'definition-' + index;
+    return '<li class="pick"><div class="pick-head"><strong>' + escaped + '</strong>' +
+      '<button type="button" class="remove" data-remove="' + escaped + '" aria-label="Remove ' + escaped + '">×</button></div>' +
+      '<details data-editor="' + escaped + '"' + (open.has(name) ? ' open' : '') + '><summary>Definition</summary>' +
+      '<label for="' + id + '">Description or definition</label>' +
+      '<textarea id="' + id + '" data-definition="' + escaped + '" maxlength="500">' + escape(definition(name)) + '</textarea></details></li>';
+  }).join('');
+  updateSteps();
+}
+
+function addValue(name, keyboardButton = false) {
+  if (!Object.hasOwn(catalogue, name) || state.picks.includes(name)) return false;
+  if (full()) {
+    message('You can choose up to seven values. Remove one before adding another.');
+    return false;
+  }
+  const buttons = [...get('deck').querySelectorAll('[data-add]')];
+  const current = buttons.findIndex(button => button.dataset.add === name);
+  state.picks.push(name);
+  renderDeck();
+  renderPicks();
+  save();
+  message('');
+  announce(name + ' added. ' + state.picks.length + ' selected.');
+  if (keyboardButton) {
+    const remaining = get('deck').querySelectorAll('button:not(:disabled)');
+    const next = remaining[Math.min(Math.max(0, current), remaining.length - 1)];
+    (next || get('to-actions')).focus();
+  }
+  return true;
+}
+
+function removeValue(name) {
+  const index = state.picks.indexOf(name);
+  if (index < 0) return;
+  state.picks.splice(index, 1);
+  renderDeck();
+  renderPicks();
+  save();
+  message('');
+  announce(name + ' removed. ' + state.picks.length + ' selected.');
+  const remaining = get('picks').querySelectorAll('[data-remove]');
+  (remaining[Math.min(index, remaining.length - 1)] || get('filter')).focus();
+}
+
+get('deck').addEventListener('click', event => {
+  const button = event.target.closest('[data-add]');
+  if (button) addValue(button.dataset.add, event.detail === 0);
+});
+get('picks').addEventListener('click', event => {
+  const button = event.target.closest('[data-remove]');
+  if (button) removeValue(button.dataset.remove);
+});
+get('picks').addEventListener('input', event => {
+  const name = event.target.dataset.definition;
+  if (!state.picks.includes(name)) return;
+  data(name).definition = event.target.value;
+  save();
+});
+get('filter').addEventListener('input', renderDeck);
+
+const nameField = get('custom-name');
+const definitionField = get('custom-definition');
+const customForm = get('custom-form');
+const normaliseName = name => name.normalize('NFKC').trim().replace(/\s+/g, ' ').toLocaleLowerCase('en-GB');
+
+function customFeedback(text, field) {
+  const feedback = get('custom-feedback');
+  feedback.textContent = text;
+  feedback.hidden = !text;
+  nameField.removeAttribute('aria-invalid');
+  definitionField.removeAttribute('aria-invalid');
+  if (field) {
+    field.setAttribute('aria-invalid', 'true');
+    field.focus();
+  }
+}
+
+customForm.addEventListener('input', () => customFeedback(''));
+customForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const name = nameField.value.trim().replace(/\s+/g, ' ');
+  const description = definitionField.value.trim();
+  if (!name || !description) {
+    customFeedback('Enter a name and a definition for your value.', name ? definitionField : nameField);
+    return;
+  }
+  const canonical = normaliseName(name);
+  const existing = Object.keys(catalogue).find(entry => normaliseName(entry) === canonical);
+  if (existing) {
+    customFeedback('“' + existing + '” is already in the deck. Use the existing card.', nameField);
+    return;
+  }
+  custom[name] = description;
+  catalogue[name] = description;
+  if (full()) {
+    get('filter').value = name;
+    renderDeck();
+    save();
+    message('“' + name + '” has been added to the deck. Remove a selected value to make room for it.');
+  } else {
+    addValue(name);
+    message('“' + name + '” has been added to your selection.');
+  }
+  customForm.reset();
+  customFeedback('');
+  get('custom-card').open = false;
+  get('custom-summary').focus();
+});
+
+const dropZone = get('drop-zone');
+let dragging = null;
+get('deck').addEventListener('dragstart', event => {
+  const card = event.target.closest('[data-card]');
+  if (!card || full() || touchDrag) {
+    event.preventDefault();
+    return;
+  }
+  dragging = card.dataset.card;
+  event.dataTransfer.effectAllowed = 'copy';
+  event.dataTransfer.setData('text/plain', dragging);
+});
+get('deck').addEventListener('dragend', () => {
+  dragging = null;
+  dropZone.classList.remove('over');
+});
+dropZone.addEventListener('dragover', event => {
+  if (!dragging) return;
+  event.preventDefault();
+  event.dataTransfer.dropEffect = 'copy';
+  dropZone.classList.add('over');
+});
+dropZone.addEventListener('dragleave', event => {
+  if (!dropZone.contains(event.relatedTarget)) dropZone.classList.remove('over');
+});
+dropZone.addEventListener('drop', event => {
+  if (!dragging) return;
+  event.preventDefault();
+  dropZone.classList.remove('over');
+  const name = dragging;
+  dragging = null;
+  addValue(name);
+});
+
+let touchDrag = null;
+function overDrop(x, y) {
+  const rect = dropZone.getBoundingClientRect();
+  return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+}
+function drawGhost() {
+  if (!touchDrag?.ghost) return;
+  const {x, y, ghost} = touchDrag;
+  ghost.style.left = x + 'px';
+  ghost.style.top = y + 'px';
+  dropZone.classList.toggle('over', overDrop(x, y));
+}
+function scrollDrag() {
+  if (!touchDrag?.ghost) return;
+  const edge = 65;
+  if (touchDrag.y > window.innerHeight - edge) window.scrollBy(0, 10);
+  else if (touchDrag.y < edge) window.scrollBy(0, -10);
+  drawGhost();
+  touchDrag.frame = requestAnimationFrame(scrollDrag);
+}
+get('deck').addEventListener('pointerdown', event => {
+  const grip = event.target.closest('.grip');
+  if (event.pointerType === 'mouse' || !event.isPrimary || !grip || full() || touchDrag) return;
+  const card = grip.closest('[data-card]');
+  touchDrag = {id: event.pointerId, name: card.dataset.card, x: event.clientX, y: event.clientY, ghost: null, frame: 0};
+  grip.setPointerCapture(event.pointerId);
+});
+get('deck').addEventListener('pointermove', event => {
+  if (!touchDrag || event.pointerId !== touchDrag.id) return;
+  if (!touchDrag.ghost && Math.hypot(event.clientX - touchDrag.x, event.clientY - touchDrag.y) < 7) return;
+  touchDrag.x = event.clientX;
+  touchDrag.y = event.clientY;
+  if (touchDrag.ghost) {
+    drawGhost();
+    return;
+  }
+  const ghost = document.createElement('div');
+  ghost.className = 'ghost';
+  ghost.textContent = touchDrag.name;
+  ghost.setAttribute('aria-hidden', 'true');
+  document.body.append(ghost);
+  touchDrag.ghost = ghost;
+  scrollDrag();
+});
+function releaseTouch(event, cancelled = false) {
+  if (!touchDrag || event.pointerId !== touchDrag.id) return;
+  const {name, ghost, frame} = touchDrag;
+  touchDrag = null;
+  if (frame) cancelAnimationFrame(frame);
+  if (ghost) ghost.remove();
+  dropZone.classList.remove('over');
+  if (ghost && !cancelled && overDrop(event.clientX, event.clientY)) addValue(name);
+}
+get('deck').addEventListener('pointerup', releaseTouch);
+get('deck').addEventListener('pointercancel', event => releaseTouch(event, true));
+get('deck').addEventListener('lostpointercapture', event => releaseTouch(event, true));
+
+const actions = [
+  ['statement','Value action statement','I will…'],
+  ['practice','What does this look like or involve in practice?','Describe what someone would see or hear you do when you coach.']
+];
+const effects = [
+  ['effect','What effect do I hope this value might have on the people I coach?','I hope the people I coach will…']
+];
+const complete = (name, step) => (step === 'action' ? actions : effects).every(([key]) => filled(data(name)[key]));
+const activeName = () => state.picks.includes(state.active) ? state.active : state.picks[0];
+const display = value => filled(value) ? escape(value.trim()).replace(/\r?\n/g, '<br>') : '—';
+
+function renderEditorNav(step) {
+  get(step + '-nav').innerHTML = state.picks.map(name =>
+    '<button type="button" data-edit="' + escape(name) + '"' + (name === activeName() ? ' aria-current="true"' : '') + '>' +
+    escape(name) + '<span aria-label="' + (complete(name, step) ? 'Complete">✓' : 'To do">○') + '</span></button>'
+  ).join('');
+  const count = state.picks.filter(name => complete(name, step)).length;
+  get(step + '-progress').textContent = count + ' of ' + state.picks.length + ' complete';
+}
+
+function editorExample(step) {
+  const copy = step === 'action' ?
+    '<p><strong>Action.</strong> I will consider the feelings of the people I coach and help them whenever possible.</p>' +
+    '<p><strong>In practice.</strong> I will take time to speak with participants and get to know them, attending to what they say and how they communicate non-verbally.</p>' :
+    '<p>I hope participants feel valued, cared for and safe, making them more comfortable about participating.</p>';
+  return '<details class="example"><summary>Worked example from the worksheet · Compassion</summary>' + copy + '</details>';
+}
+
+function renderEditor(step, focus = false) {
+  const name = activeName();
+  state.active = name;
+  const value = data(name);
+  const prompts = step === 'action' ? actions : effects;
+  const remaining = state.picks.indexOf(name) < state.picks.length - 1;
+  let context = '<p class="sub">' + display(definition(name)) + '</p>';
+  if (step === 'effect' && (filled(value.statement) || filled(value.practice))) {
+    context += '<div class="reference">' +
+      (filled(value.statement) ? '<p><strong>Your action statement.</strong> ' + display(value.statement) + '</p>' : '') +
+      (filled(value.practice) ? '<p><strong>In practice.</strong> ' + display(value.practice) + '</p>' : '') + '</div>';
+  }
+  get(step + '-editor').innerHTML =
+    '<h3 id="active-' + step + '" tabindex="-1">' + escape(name) + '</h3>' + context + editorExample(step) +
+    prompts.map(([key,label,placeholder]) => '<label for="prompt-' + key + '">' + escape(label) + '</label>' +
+      '<textarea id="prompt-' + key + '" data-field="' + key + '" placeholder="' + escape(placeholder) + '" maxlength="2500">' +
+      escape(value[key]) + '</textarea>').join('') +
+    '<div class="actions">' + (remaining ? '<button type="button" class="primary" data-next-value>Next value</button>' : '') +
+    '<button type="button" class="' + (remaining ? 'quiet' : 'primary') + '" data-go="' + (step === 'action' ? 'effect' : 'appendix') + '">' +
+    (step === 'action' ? 'Go to effects' : 'Preview essay appendix') + '</button></div>';
+  renderEditorNav(step);
+  if (focus) get('active-' + step).focus();
+}
+
+for (const step of ['action', 'effect']) {
+  get(step + '-nav').addEventListener('click', event => {
+    const button = event.target.closest('[data-edit]');
+    if (!button) return;
+    state.active = button.dataset.edit;
+    renderEditor(step, true);
+    save();
+  });
+  get(step + '-editor').addEventListener('input', event => {
+    const key = event.target.dataset.field;
+    if (!key) return;
+    data(activeName())[key] = event.target.value;
+    renderEditorNav(step);
+    save();
+  });
+  get(step + '-editor').addEventListener('click', event => {
+    if (!event.target.closest('[data-next-value]')) return;
+    state.active = state.picks[state.picks.indexOf(activeName()) + 1];
+    renderEditor(step, true);
+    save();
+  });
+}
+
+const appendixName = 'Appendix — Personal coaching values exercise';
+const tableSpecs = [
+  ['Part 1. Chosen coaching values', ['Value','Description or definition'], name => [definition(name)]],
+  ['Part 2. Values in action', ['Value',...actions.map(([,label]) => label)], name => [data(name).statement,data(name).practice]],
+  ['Part 3. Effects on participants', ['Value',effects[0][1]], name => [data(name).effect]]
+];
+function appendixHTML(forClipboard) {
+  const border = forClipboard ? ' style="border:1px solid #83959c;padding:7px;vertical-align:top;text-align:left"' : '';
+  const table = forClipboard ? ' style="border-collapse:collapse;width:100%;margin-bottom:16px" border="1" cellpadding="7"' : '';
+  return '<h3>' + appendixName + '</h3>' + tableSpecs.map(([title,headers,row]) =>
+    (forClipboard ? '<p><strong>' + escape(title) + '</strong></p>' : '') +
+    '<div class="table-wrap"><table' + table + '>' +
+    (forClipboard ? '' : '<caption>' + escape(title) + '</caption>') + '<thead><tr>' +
+    headers.map(label => '<th scope="col"' + border + '>' + escape(label) + '</th>').join('') +
+    '</tr></thead><tbody>' + state.picks.map(name =>
+      '<tr><th scope="row"' + border + '>' + escape(name) + '</th>' +
+      row(name).map(value => '<td' + border + '>' + display(value) + '</td>').join('') + '</tr>'
+    ).join('') + '</tbody></table></div>'
+  ).join('');
+}
+
+function appendixText() {
+  return [appendixName, ...tableSpecs.map(([title,headers,row]) =>
+    [title, ...state.picks.map(name => name + '\n' + row(name).map((value,index) =>
+      headers[index + 1] + '\n' + (value?.trim() || '—')
+    ).join('\n'))].join('\n\n')
+  )].join('\n\n') + '\n';
+}
+
+function renderAppendix() {
+  get('preview').innerHTML = appendixHTML(false);
+  get('manual').hidden = true;
+  const missing = state.picks.filter(name => !filled(definition(name)) || !complete(name,'action') || !complete(name,'effect')).length;
+  get('appendix-status').textContent = missing ?
+    missing + (missing === 1 ? ' value has' : ' values have') + ' sections still to complete. Blank entries are marked with a dash.' :
+    'All three parts are complete.';
+}
+
+function showStep(step, focus = true) {
+  if (step !== 'select' && !enough()) {
+    message('Select at least five values to continue.');
+    return;
+  }
+  state.step = step;
+  message('');
+  steps.forEach(key => { get(key).hidden = key !== step; });
+  if (step === 'action' || step === 'effect') renderEditor(step);
+  if (step === 'appendix') renderAppendix();
+  updateSteps();
+  save();
+  if (focus) get(step + '-title').focus();
+}
+
+document.addEventListener('click', event => {
+  const button = event.target.closest('[data-step],[data-go]');
+  if (button) showStep(button.dataset.step || button.dataset.go);
+});
+
+function legacyCopy() {
+  try { return document.execCommand('copy'); } catch { return false; }
+}
+async function copyAppendix(formatted) {
+  const plain = appendixText();
+  get('manual').hidden = true;
+  const status = get('appendix-status');
+  try {
+    if (formatted) {
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob([appendixHTML(true)], {type:'text/html'}),
+        'text/plain': new Blob([plain], {type:'text/plain'})
+      })]);
+    } else await navigator.clipboard.writeText(plain);
+    status.textContent = formatted ? 'Appendix copied. Paste it into your essay to keep the tables.' : 'Plain text copied.';
+    return;
+  } catch {
+    // Select the preview or text field so the browser can copy it directly.
+  }
+  if (formatted) {
+    const range = document.createRange();
+    range.selectNodeContents(get('preview'));
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    if (legacyCopy()) {
+      selection.removeAllRanges();
+      status.textContent = 'Appendix copied. Paste it into your essay to keep the tables.';
+    } else status.textContent = 'Appendix selected. Press Ctrl+C or Cmd+C, then paste it into your essay.';
+  } else {
+    const field = get('manual');
+    field.hidden = false;
+    field.value = plain;
+    field.focus();
+    field.select();
+    if (legacyCopy()) {
+      field.hidden = true;
+      get('copy-text').focus();
+      status.textContent = 'Plain text copied.';
+    } else status.textContent = 'Plain text selected. Press Ctrl+C or Cmd+C to copy.';
+  }
+}
+
+get('copy-rich').addEventListener('click', () => copyAppendix(true));
+get('copy-text').addEventListener('click', () => copyAppendix(false));
+renderDeck();
+renderPicks();
+showStep(enough() && steps.includes(saved.step) ? saved.step : 'select', false);
+
+</script>
+</body>
+</html>
